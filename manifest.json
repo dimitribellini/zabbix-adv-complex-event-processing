@@ -1,0 +1,31 @@
+{
+    "manifest_version": 2.0,
+    "id": "quad_cep_correlation",
+    "type": "module",
+    "name": "QUAD - Event Processing (CEP)",
+    "namespace": "CepCorrelation",
+    "version": "8.0.0",
+    "_version_base": "8.0",
+    "author": "Quadrata",
+    "description": "Event Processing (CEP) pipeline dashboard, 9-template guided correlation wizard, 3-stage chronological Pro editor with JS pattern presets and live flow visualizer, and affected problems drill-down inspector.",
+    "url": "https://www.quadrata.it",
+    "actions": {
+        "cep.dashboard.view": {
+            "class": "DashboardView",
+            "view": "cep.dashboard.view",
+            "layout": "layout.htmlpage"
+        },
+        "cep.inspector.view": {
+            "class": "InspectorView",
+            "layout": "layout.json"
+        },
+        "cep.rule.save": {
+            "class": "RuleSave",
+            "layout": "layout.json"
+        },
+        "cep.rule.manage": {
+            "class": "RuleManage",
+            "layout": "layout.json"
+        }
+    }
+}

@@ -1,0 +1,5832 @@
+/**
+ * QUAD - Event Processing (CEP) Module - Universal Theme-Adaptive Stylesheet
+ * Strictly aligned with GUIDELINES.md, Kubernetes Monitoring, and VMware Monitoring modules.
+ * Supports Zabbix 7.0/8.0 native themes and GUI Plus (GUI Extra) presets:
+ * - Deep Slate, Ocean Blue, Total Black, Monochrome, Soft Azure, Silver Gray
+ * - Zabbix Default Dark, High-Contrast Dark, Default Light (Blue Theme), High-Contrast Light
+ */
+
+/* ==========================================================================
+   1. Theme Variables & Semantic Tokens
+   ========================================================================== */
+
+:root {
+    --k8s-card-bg: var(--ui-bg-color, var(--table-forms-bg, #182234));
+    --k8s-card-border: var(--ui-border-color, var(--table-forms-border-color, rgba(255, 255, 255, 0.1)));
+    --k8s-card-header-border: rgba(255, 255, 255, 0.08);
+    --k8s-surface-subtle: rgba(255, 255, 255, 0.03);
+    --k8s-surface-hover: rgba(255, 255, 255, 0.06);
+    --k8s-text: var(--font-color, inherit);
+    --k8s-text-primary: var(--font-color, inherit);
+    --k8s-text-muted: var(--font-alt-color, rgba(255, 255, 255, 0.65));
+    --k8s-item-bg: rgba(0, 0, 0, 0.22);
+    --k8s-item-border: rgba(255, 255, 255, 0.08);
+    --k8s-bar-track: rgba(255, 255, 255, 0.12);
+    --k8s-pill-bg: #263346;
+    --k8s-pill-border: #3b4c63;
+    --k8s-pill-text: #f1f5f9;
+    --k8s-modal-bg: var(--ui-bg-color, var(--table-forms-bg, #182234));
+    --k8s-modal-border: var(--ui-border-color, var(--table-forms-border-color, rgba(255, 255, 255, 0.15)));
+
+    --cep-link-color: var(--link-color, #3ba5df);
+    --cep-link-hover-color: #67bdf2;
+    --cep-btn-alt-bg: rgba(255, 255, 255, 0.05);
+    --cep-btn-alt-border: rgba(255, 255, 255, 0.18);
+    --cep-btn-alt-text: var(--k8s-text, #cbd5e1);
+    --cep-btn-alt-hover-bg: rgba(255, 255, 255, 0.12);
+    --cep-btn-alt-hover-border: rgba(255, 255, 255, 0.3);
+    --cep-btn-alt-hover-text: #ffffff;
+    --cep-action-btn-bg: rgba(255, 255, 255, 0.04);
+    --cep-action-btn-border: rgba(255, 255, 255, 0.16);
+    --cep-action-btn-text: var(--link-color, #3ba5df);
+    --cep-action-btn-hover-bg: rgba(255, 255, 255, 0.12);
+    --cep-action-btn-hover-border: var(--link-color, #3ba5df);
+    --cep-action-btn-hover-text: #ffffff;
+
+    --quad-card-bg: var(--k8s-card-bg);
+    --quad-card-border: var(--k8s-card-border);
+    --quad-card-header-border: var(--k8s-card-header-border);
+    --quad-surface-subtle: var(--k8s-surface-subtle);
+    --quad-surface-hover: var(--k8s-surface-hover);
+    --quad-text: var(--k8s-text);
+    --quad-text-primary: var(--k8s-text-primary);
+    --quad-text-muted: var(--k8s-text-muted);
+    --quad-item-bg: var(--k8s-item-bg);
+    --quad-item-border: var(--k8s-item-border);
+    --quad-modal-bg: var(--k8s-modal-bg);
+    --quad-modal-border: var(--k8s-modal-border);
+
+    --cep-scroll-track: transparent;
+    --cep-scroll-thumb: rgba(148, 163, 184, 0.26);
+    --cep-scroll-thumb-hover: rgba(59, 165, 223, 0.55);
+    --cep-fc-link-stroke: #c084fc;
+    --cep-fc-link-fill: rgba(168, 85, 247, 0.22);
+    --cep-fc-link-glow: rgba(192, 132, 252, 0.55);
+}
+
+/* Light Theme Overrides (Zabbix Blue Theme, HC Light & GUI Plus Light Presets) */
+html[theme="blue-theme"],
+html[theme="hc-light"],
+body.theme-blue,
+body.theme-hc-light,
+body.preset-softazure,
+body.preset-silvergray {
+    --k8s-card-bg: var(--ui-bg-color, var(--table-forms-bg, #ffffff));
+    --k8s-card-border: var(--ui-border-color, var(--table-forms-border-color, #dfe4e8));
+    --k8s-card-header-border: rgba(0, 0, 0, 0.06);
+    --k8s-surface-subtle: rgba(0, 0, 0, 0.025);
+    --k8s-surface-hover: rgba(0, 0, 0, 0.045);
+    --k8s-text: var(--font-color, #1f2c33);
+    --k8s-text-primary: var(--font-color, #1f2c33);
+    --k8s-text-muted: var(--font-alt-color, #526673);
+    --k8s-item-bg: rgba(0, 0, 0, 0.03);
+    --k8s-item-border: rgba(0, 0, 0, 0.08);
+    --k8s-bar-track: rgba(0, 0, 0, 0.1);
+    --k8s-pill-bg: #eef2f6;
+    --k8s-pill-border: #cbd5e1;
+    --k8s-pill-text: #1e293b;
+    --k8s-modal-bg: var(--ui-bg-color, var(--table-forms-bg, #ffffff));
+    --k8s-modal-border: var(--ui-border-color, var(--table-forms-border-color, #dfe4e8));
+
+    --cep-link-color: #0275b8;
+    --cep-link-hover-color: #01579b;
+    --cep-btn-alt-bg: #f1f5f9;
+    --cep-btn-alt-border: #cbd5e1;
+    --cep-btn-alt-text: #1e293b;
+    --cep-btn-alt-hover-bg: #e2e8f0;
+    --cep-btn-alt-hover-border: #94a3b8;
+    --cep-btn-alt-hover-text: #0f172a;
+    --cep-action-btn-bg: #f1f5f9;
+    --cep-action-btn-border: #cbd5e1;
+    --cep-action-btn-text: #0275b8;
+    --cep-action-btn-hover-bg: #e0f2fe;
+    --cep-action-btn-hover-border: #0275b8;
+    --cep-action-btn-hover-text: #01579b;
+
+    --cep-scroll-track: transparent;
+    --cep-scroll-thumb: rgba(100, 116, 139, 0.28);
+    --cep-scroll-thumb-hover: rgba(30, 135, 231, 0.55);
+    --cep-fc-link-stroke: #7c3aed;
+    --cep-fc-link-fill: rgba(124, 58, 237, 0.14);
+    --cep-fc-link-glow: rgba(124, 58, 237, 0.45);
+}
+
+/* Dark Theme & GUI Plus (GUI Extra) Dark Presets Overrides */
+html[theme="dark-theme"],
+html[theme="hc-dark"],
+body.theme-dark,
+body.theme-hc-dark,
+body[class*="preset-"]:not(.preset-softazure):not(.preset-silvergray) {
+    --k8s-card-bg: var(--ui-bg-color, var(--table-forms-bg, #182234));
+    --k8s-card-border: var(--ui-border-color, var(--table-forms-border-color, rgba(255, 255, 255, 0.1)));
+    --k8s-card-header-border: rgba(255, 255, 255, 0.08);
+    --k8s-surface-subtle: rgba(255, 255, 255, 0.03);
+    --k8s-surface-hover: rgba(255, 255, 255, 0.06);
+    --k8s-text: var(--font-color, #f2f2f2);
+    --k8s-text-primary: var(--font-color, #ffffff);
+    --k8s-text-muted: var(--font-alt-color, rgba(255, 255, 255, 0.65));
+    --k8s-item-bg: rgba(0, 0, 0, 0.22);
+    --k8s-item-border: rgba(255, 255, 255, 0.08);
+    --k8s-bar-track: rgba(255, 255, 255, 0.12);
+    --k8s-pill-bg: #263346;
+    --k8s-pill-border: #3b4c63;
+    --k8s-pill-text: #f1f5f9;
+    --k8s-modal-bg: var(--ui-bg-color, var(--table-forms-bg, #182234));
+    --k8s-modal-border: var(--ui-border-color, var(--table-forms-border-color, rgba(255, 255, 255, 0.15)));
+
+    --cep-link-color: var(--link-color, #3ba5df);
+    --cep-link-hover-color: #67bdf2;
+    --cep-btn-alt-bg: rgba(255, 255, 255, 0.05);
+    --cep-btn-alt-border: rgba(255, 255, 255, 0.18);
+    --cep-btn-alt-text: var(--k8s-text, #cbd5e1);
+    --cep-btn-alt-hover-bg: rgba(255, 255, 255, 0.12);
+    --cep-btn-alt-hover-border: rgba(255, 255, 255, 0.3);
+    --cep-btn-alt-hover-text: #ffffff;
+    --cep-action-btn-bg: rgba(255, 255, 255, 0.04);
+    --cep-action-btn-border: rgba(255, 255, 255, 0.16);
+    --cep-action-btn-text: var(--link-color, #3ba5df);
+    --cep-action-btn-hover-bg: rgba(255, 255, 255, 0.12);
+    --cep-action-btn-hover-border: var(--link-color, #3ba5df);
+    --cep-action-btn-hover-text: #ffffff;
+
+    --cep-scroll-track: transparent;
+    --cep-scroll-thumb: rgba(148, 163, 184, 0.26);
+    --cep-scroll-thumb-hover: rgba(59, 165, 223, 0.55);
+    --cep-fc-link-stroke: #c084fc;
+    --cep-fc-link-fill: rgba(168, 85, 247, 0.22);
+    --cep-fc-link-glow: rgba(192, 132, 252, 0.55);
+}
+
+/* ==========================================================================
+   2. Page Container & Header Layout (Identical to Kubernetes & VMware)
+   ========================================================================== */
+
+#quad-cep-root.k8s-container,
+#quad-cep-root.quad-cep-container,
+.k8s-container,
+.quad-cep-container {
+    padding: 12px 14px 24px 14px;
+    box-sizing: border-box;
+    max-width: 100%;
+    color: var(--k8s-text);
+    font-family: var(--guiextra-font-family, "Lato", "Inter", Arial, sans-serif) !important;
+    font-size: 12px;
+}
+
+/* Scoped General Links & Link Actions */
+#quad-cep-root a:not(.btn):not(.btn-alt):not(.k8s-action-btn):not(.k8s-tab-link):not(.k8s-tag):not(.status-badge),
+#quad-cep-root a.link-action {
+    color: var(--cep-link-color);
+    text-decoration: none;
+    border-bottom: none;
+}
+
+#quad-cep-root a:not(.btn):not(.btn-alt):not(.k8s-action-btn):not(.k8s-tab-link):not(.k8s-tag):not(.status-badge):hover,
+#quad-cep-root a:not(.btn):not(.btn-alt):not(.k8s-action-btn):not(.k8s-tab-link):not(.k8s-tag):not(.status-badge):focus,
+#quad-cep-root a.link-action:hover,
+#quad-cep-root a.link-action:focus {
+    color: var(--cep-link-hover-color);
+    text-decoration: underline;
+    border-bottom: none;
+}
+
+.k8s-container .header-title {
+    margin: 0 0 16px 0;
+    padding: 0;
+}
+
+.k8s-container .header-title h1 {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--k8s-text-primary);
+    margin: 0;
+}
+
+.k8s-header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.k8s-header-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+/* Auto-Refresh Header Control */
+.k8s-refresh-rate-control {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 24px;
+    padding: 0 8px;
+    background: var(--k8s-item-bg);
+    border: 1px solid var(--k8s-item-border);
+    border-radius: 3px;
+    font-size: 11.5px;
+    color: var(--k8s-text-muted);
+    box-sizing: border-box;
+}
+
+.k8s-refresh-rate-label {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--k8s-text-muted);
+    margin: 0;
+    white-space: nowrap;
+}
+
+.k8s-select-refresh {
+    background: transparent !important;
+    border: none !important;
+    color: var(--k8s-text-primary) !important;
+    font-size: 11.5px !important;
+    font-weight: 600 !important;
+    padding: 0 2px !important;
+    height: 20px !important;
+    line-height: 20px !important;
+    cursor: pointer;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+.k8s-select-refresh option {
+    background-color: var(--k8s-card-bg, #182234);
+    color: var(--k8s-text-primary, #ffffff);
+}
+
+.k8s-refresh-pulse-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: #10b981;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+.k8s-refresh-pulse-dot.pulse {
+    box-shadow: 0 0 6px rgba(16, 185, 129, 0.7);
+}
+
+.k8s-refresh-pulse-dot.paused {
+    background-color: #9ca3af;
+    box-shadow: none;
+}
+
+/* Notice / Diagnostic Box */
+.k8s-notice-box,
+.quad-notice-box {
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin-bottom: 16px;
+    background-color: var(--k8s-card-bg);
+    border: 1px solid var(--k8s-card-border);
+    border-left: 4px solid #3ba5df;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+html[theme="blue-theme"] .k8s-notice-box,
+html[theme="blue-theme"] .quad-notice-box,
+body.theme-blue .k8s-notice-box,
+body.theme-blue .quad-notice-box {
+    border-left-color: #0088cc;
+}
+
+/* ==========================================================================
+   3. Status Reason Banner
+   ========================================================================== */
+
+.k8s-status-reason,
+.quad-status-reason {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--k8s-text);
+    margin-top: 14px;
+    margin-bottom: 16px;
+    padding: 8px 12px;
+    background: rgba(0, 136, 204, 0.08);
+    border-left: 3px solid #0088cc;
+    border-radius: 4px;
+    flex-wrap: wrap;
+}
+
+.k8s-status-reason.status-reason-healthy,
+.quad-status-reason.status-reason-healthy {
+    background: rgba(46, 204, 113, 0.08);
+    border-left: 3px solid #2ecc71;
+}
+
+.k8s-status-reason.status-reason-warning,
+.k8s-status-reason.status-reason-degraded,
+.quad-status-reason.status-reason-warning,
+.quad-status-reason.status-reason-degraded {
+    background: rgba(241, 196, 15, 0.08);
+    border-left: 3px solid #f1c40f;
+}
+
+.k8s-status-reason.status-reason-critical,
+.k8s-status-reason.status-reason-danger,
+.quad-status-reason.status-reason-critical,
+.quad-status-reason.status-reason-danger {
+    background: rgba(231, 76, 60, 0.08);
+    border-left: 3px solid #e74c3c;
+}
+
+.k8s-status-reason.status-reason-unknown,
+.quad-status-reason.status-reason-unknown {
+    background: var(--k8s-surface-subtle);
+    border-left: 3px solid var(--k8s-card-border);
+}
+
+.k8s-status-reason-text,
+.quad-status-reason-text {
+    flex: 1;
+    min-width: 0;
+    line-height: 1.4;
+}
+
+/* ==========================================================================
+   4. Metric KPI Cards Grid (Identical to Kubernetes & VMware)
+   ========================================================================== */
+
+.k8s-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.k8s-kpi-card {
+    background-color: var(--k8s-item-bg);
+    border: 1px solid var(--k8s-item-border);
+    border-radius: 6px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.15s ease;
+    margin-bottom: 0 !important;
+}
+
+.k8s-kpi-card:hover {
+    background-color: var(--k8s-surface-hover);
+    border-color: rgba(255, 255, 255, 0.18);
+}
+
+html[theme="blue-theme"] .k8s-kpi-card:hover,
+body.theme-blue .k8s-kpi-card:hover {
+    border-color: #b0c4de;
+    background-color: var(--k8s-surface-hover);
+}
+
+.k8s-kpi-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    color: var(--k8s-text-muted);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    margin-bottom: 4px;
+}
+
+.k8s-kpi-value {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--k8s-text-primary);
+    margin-bottom: 0;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.15;
+}
+
+#quad-cep-root .k8s-kpi-value.cep-kpi-value-critical,
+.quad-cep-container .k8s-kpi-value.cep-kpi-value-critical {
+    color: #ef4444 !important;
+}
+
+html[theme="blue-theme"] #quad-cep-root .k8s-kpi-value.cep-kpi-value-critical,
+html[theme="hc-light"] #quad-cep-root .k8s-kpi-value.cep-kpi-value-critical,
+body.theme-blue #quad-cep-root .k8s-kpi-value.cep-kpi-value-critical,
+body.theme-hc-light #quad-cep-root .k8s-kpi-value.cep-kpi-value-critical,
+body.preset-softazure #quad-cep-root .k8s-kpi-value.cep-kpi-value-critical,
+body.preset-silvergray #quad-cep-root .k8s-kpi-value.cep-kpi-value-critical {
+    color: #dc2626 !important;
+}
+
+.k8s-kpi-sub {
+    font-size: 11.5px;
+    color: var(--k8s-text-muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+}
+
+/* ==========================================================================
+   5. Status Badges, Pills & Indicators (100% Solid Non-Transparent GUI Plus Colors)
+   ========================================================================== */
+
+/* KPI Tags & Inline Solid Badges */
+.k8s-tag {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: auto !important;
+    min-width: 0 !important;
+    padding: 2px 7px !important;
+    border-radius: 4px;
+    font-size: 10px !important;
+    font-weight: 600 !important;
+    line-height: 14px !important;
+    text-align: center !important;
+    vertical-align: middle !important;
+    box-sizing: border-box !important;
+    white-space: nowrap;
+    border: 1px solid #4b5563;
+    background-color: #374151;
+    color: #ffffff !important;
+    margin: 1px 2px;
+}
+
+.k8s-tag-success {
+    background-color: #059669 !important;
+    color: #ffffff !important;
+    border: 1px solid #5ccfab !important;
+}
+
+.k8s-tag-warning {
+    background-color: #d97706 !important;
+    color: #ffffff !important;
+    border: 1px solid #f59e0b !important;
+}
+
+.k8s-tag-danger {
+    background-color: #dc2626 !important;
+    color: #ffffff !important;
+    border: 1px solid #fb5b5b !important;
+}
+
+.k8s-tag-primary,
+.k8s-tag-info {
+    background-color: #2563eb !important;
+    color: #ffffff !important;
+    border: 1px solid #60a5fa !important;
+}
+
+.k8s-tag-secondary {
+    background-color: #6b7280 !important;
+    color: #ffffff !important;
+    border: 1px solid #9ca3af !important;
+}
+
+/* Interactive Tag Buttons in Affected Problems Column */
+.cep-tag-btn {
+    cursor: pointer;
+    font-family: inherit;
+    transition: filter 0.15s ease, transform 0.1s ease;
+}
+
+.cep-tag-btn:hover {
+    filter: brightness(1.12);
+}
+
+/* Status Badges & Availability Badges (Solid Non-Transparent Colors) */
+.k8s-container .status-badge,
+.quad-cep-container .status-badge,
+.k8s-badge {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: auto !important;
+    min-width: 0 !important;
+    padding: 3px 8px !important;
+    border-radius: 4px;
+    font-size: 10px !important;
+    font-weight: 600 !important;
+    line-height: 14px !important;
+    text-align: center !important;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    background-color: #6b7280;
+    border: 1px solid #9ca3af;
+    color: #ffffff;
+    box-sizing: border-box !important;
+    vertical-align: middle !important;
+    white-space: nowrap;
+}
+
+/* Hide pulsating dots across module badges for clean, solid appearance */
+.k8s-container .status-badge .k8s-dot,
+.k8s-container .status-badge .dot,
+.k8s-container .status-badge .zh-dot,
+.k8s-container .k8s-dot,
+.k8s-container .zh-dot,
+.k8s-container .dot {
+    display: none !important;
+}
+
+.k8s-container .status-healthy,
+.quad-cep-container .status-healthy,
+.k8s-badge-healthy,
+.k8s-badge-success {
+    background-color: #059669 !important;
+    color: #ffffff !important;
+    border: 1px solid #5ccfab !important;
+}
+
+.k8s-container .status-warning,
+.k8s-container .status-degraded,
+.quad-cep-container .status-warning,
+.quad-cep-container .status-degraded,
+.k8s-badge-warning,
+.k8s-badge-degraded {
+    background-color: #d97706 !important;
+    color: #ffffff !important;
+    border: 1px solid #f59e0b !important;
+}
+
+.k8s-container .status-critical,
+.k8s-container .status-danger,
+.quad-cep-container .status-critical,
+.quad-cep-container .status-danger,
+.k8s-badge-critical,
+.k8s-badge-danger {
+    background-color: #dc2626 !important;
+    color: #ffffff !important;
+    border: 1px solid #fb5b5b !important;
+}
+
+.k8s-container .status-partial,
+.k8s-badge-partial,
+.k8s-container .status-info,
+.quad-cep-container .status-info,
+.k8s-badge-info {
+    background-color: #2563eb !important;
+    color: #ffffff !important;
+    border: 1px solid #60a5fa !important;
+}
+
+.k8s-container .status-unknown,
+.k8s-container .status-standby,
+.k8s-container .status-secondary,
+.quad-cep-container .status-unknown,
+.quad-cep-container .status-standby,
+.quad-cep-container .status-secondary,
+.k8s-badge-unknown,
+.k8s-badge-secondary {
+    background-color: #6b7280 !important;
+    color: #ffffff !important;
+    border: 1px solid #9ca3af !important;
+}
+
+/* Zero Problems Badge (HostViewPlus Style: solid green 0) */
+.k8s-prob-badge-zero {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    font-size: 10px !important;
+    font-weight: 600 !important;
+    text-align: center;
+    vertical-align: middle;
+    border-radius: 2px !important;
+    background-color: #059669 !important;
+    border: 1px solid #5ccfab !important;
+    color: #ffffff !important;
+    line-height: 14px !important;
+    box-sizing: border-box;
+}
+
+/* Severity Pills (HostViewPlus Style: 2px rounded compact badge) */
+.k8s-sev-pill,
+.k8s-sev-pill-full {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 2px !important;
+    font-size: 10px !important;
+    font-weight: 600 !important;
+    line-height: 14px !important;
+    text-shadow: none !important;
+    box-sizing: border-box;
+    vertical-align: middle;
+}
+
+.k8s-sev-pill {
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    margin: 0 1px;
+}
+
+.k8s-sev-pill-full {
+    padding: 2px 8px;
+}
+
+.k8s-sev-pill.na-bg, .k8s-sev-pill-full.na-bg             { color: #333333 !important; }
+.k8s-sev-pill.info-bg, .k8s-sev-pill-full.info-bg         { color: #ffffff !important; }
+.k8s-sev-pill.warning-bg, .k8s-sev-pill-full.warning-bg   { color: #734d00 !important; }
+.k8s-sev-pill.average-bg, .k8s-sev-pill-full.average-bg   { color: #733100 !important; }
+.k8s-sev-pill.high-bg, .k8s-sev-pill-full.high-bg         { color: #52190b !important; }
+.k8s-sev-pill.disaster-bg, .k8s-sev-pill-full.disaster-bg { color: #4b0c0c !important; }
+
+/* ==========================================================================
+   6. Navigation Tabs (Identical to Kubernetes & VMware)
+   ========================================================================== */
+
+.k8s-tabs-nav {
+    border-bottom: 2px solid var(--k8s-card-border);
+    margin-bottom: 16px;
+}
+
+.k8s-tabs-list {
+    display: flex;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    gap: 4px;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+.k8s-tab-item {
+    margin: 0;
+}
+
+#quad-cep-root .k8s-tab-link,
+#quad-cep-root .k8s-tab-link:link,
+#quad-cep-root .k8s-tab-link:visited,
+.k8s-tab-link,
+.k8s-tab-link:link,
+.k8s-tab-link:visited {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 16px;
+    color: var(--k8s-text-muted) !important;
+    text-decoration: none !important;
+    font-size: 13px;
+    font-weight: 600;
+    border-bottom: 2px solid transparent !important;
+    margin-bottom: 0;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+}
+
+#quad-cep-root .k8s-tab-link:hover,
+#quad-cep-root .k8s-tab-link:focus,
+.k8s-tab-link:hover,
+.k8s-tab-link:focus {
+    color: var(--k8s-text-primary) !important;
+    border-bottom: 2px solid transparent !important;
+    opacity: 1;
+    text-decoration: none !important;
+}
+
+#quad-cep-root .k8s-tab-item.active .k8s-tab-link,
+#quad-cep-root .k8s-tab-item.active .k8s-tab-link:link,
+#quad-cep-root .k8s-tab-item.active .k8s-tab-link:visited,
+#quad-cep-root .k8s-tab-item.active .k8s-tab-link:hover,
+#quad-cep-root .k8s-tab-item.active .k8s-tab-link:focus,
+.k8s-tab-item.active .k8s-tab-link,
+.k8s-tab-item.active .k8s-tab-link:link,
+.k8s-tab-item.active .k8s-tab-link:visited,
+.k8s-tab-item.active .k8s-tab-link:hover,
+.k8s-tab-item.active .k8s-tab-link:focus {
+    color: var(--cep-link-color) !important;
+    border-bottom: 2px solid var(--cep-link-color) !important;
+    text-decoration: none !important;
+}
+
+.k8s-tab-status-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background-color: #9ca3af;
+}
+
+.k8s-tab-status-dot.k8s-status-dot-healthy {
+    background-color: #10b981;
+    box-shadow: 0 0 5px rgba(16, 185, 129, 0.5);
+}
+
+.k8s-tab-status-dot.k8s-status-dot-warning {
+    background-color: #f59e0b;
+    box-shadow: 0 0 5px rgba(245, 158, 11, 0.5);
+}
+
+.k8s-tab-status-dot.k8s-status-dot-critical {
+    background-color: #ef4444;
+    box-shadow: 0 0 7px rgba(239, 68, 68, 0.7);
+}
+
+/* ==========================================================================
+   7. Filter Bars & Inputs (Identical to Kubernetes & VMware)
+   ========================================================================== */
+
+#quad-cep-root .k8s-filter-container,
+.k8s-filter-container {
+    border-radius: 6px;
+    padding: 12px 16px !important;
+    margin-bottom: 16px !important;
+    background-color: var(--k8s-card-bg) !important;
+    border: 1px solid var(--k8s-card-border) !important;
+}
+
+#quad-cep-root .k8s-filter-form,
+.k8s-filter-form {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 14px !important;
+}
+
+#quad-cep-root .k8s-filter-field,
+.k8s-filter-field {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 8px !important;
+    font-size: 12px !important;
+    min-width: 0 !important;
+}
+
+#quad-cep-root .k8s-filter-field label,
+.k8s-filter-field label {
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    color: var(--k8s-text-muted) !important;
+    text-transform: none !important;
+    letter-spacing: normal !important;
+    white-space: nowrap !important;
+    margin: 0 !important;
+}
+
+#quad-cep-root input.k8s-input,
+#quad-cep-root select.k8s-select,
+#quad-cep-root input.quad-input,
+#quad-cep-root select.quad-select,
+#quad-cep-root .k8s-input,
+#quad-cep-root .k8s-select,
+#quad-cep-root .quad-input,
+#quad-cep-root .quad-select {
+    height: 32px !important;
+    min-height: 32px !important;
+    line-height: 20px !important;
+    padding: 5px 10px !important;
+    border-radius: 4px !important;
+    font-family: inherit !important;
+    font-size: 13px !important;
+    font-weight: 400 !important;
+    box-sizing: border-box !important;
+    background-color: var(--k8s-item-bg) !important;
+    border: 1px solid var(--k8s-item-border) !important;
+    color: var(--k8s-text) !important;
+    outline: none !important;
+    box-shadow: none !important;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+#quad-cep-root input.k8s-input::placeholder,
+#quad-cep-root input.quad-input::placeholder {
+    color: var(--k8s-text-muted) !important;
+    opacity: 0.75 !important;
+}
+
+#quad-cep-root input.k8s-input:focus,
+#quad-cep-root select.k8s-select:focus,
+#quad-cep-root input.quad-input:focus,
+#quad-cep-root select.quad-select:focus,
+#quad-cep-root textarea.quad-input:focus,
+#quad-cep-root .k8s-input:focus,
+#quad-cep-root .k8s-select:focus,
+#quad-cep-root .quad-input:focus,
+#quad-cep-root .quad-select:focus {
+    border-color: var(--cep-link-color) !important;
+    box-shadow: 0 0 0 2px rgba(2, 117, 184, 0.2) !important;
+}
+
+#quad-cep-root select.k8s-select,
+#quad-cep-root select.quad-select,
+#quad-cep-root .k8s-select,
+#quad-cep-root .quad-select {
+    padding-right: 28px !important;
+}
+
+#quad-cep-root .k8s-select option,
+#quad-cep-root .quad-select option {
+    background-color: var(--k8s-card-bg, #182234);
+    color: var(--k8s-text-primary, #ffffff);
+}
+
+html[theme="blue-theme"] #quad-cep-root input.k8s-input,
+html[theme="blue-theme"] #quad-cep-root select.k8s-select,
+html[theme="blue-theme"] #quad-cep-root input.quad-input,
+html[theme="blue-theme"] #quad-cep-root select.quad-select,
+html[theme="blue-theme"] #quad-cep-root textarea.quad-input,
+html[theme="hc-light"] #quad-cep-root input.k8s-input,
+html[theme="hc-light"] #quad-cep-root select.k8s-select,
+html[theme="hc-light"] #quad-cep-root input.quad-input,
+html[theme="hc-light"] #quad-cep-root select.quad-select,
+html[theme="hc-light"] #quad-cep-root textarea.quad-input,
+body.theme-blue #quad-cep-root input.k8s-input,
+body.theme-blue #quad-cep-root select.k8s-select,
+body.theme-blue #quad-cep-root input.quad-input,
+body.theme-blue #quad-cep-root select.quad-select,
+body.theme-blue #quad-cep-root textarea.quad-input,
+body.theme-hc-light #quad-cep-root input.k8s-input,
+body.theme-hc-light #quad-cep-root select.k8s-select,
+body.theme-hc-light #quad-cep-root input.quad-input,
+body.theme-hc-light #quad-cep-root select.quad-select,
+body.theme-hc-light #quad-cep-root textarea.quad-input,
+body.preset-softazure #quad-cep-root input.k8s-input,
+body.preset-softazure #quad-cep-root select.k8s-select,
+body.preset-softazure #quad-cep-root input.quad-input,
+body.preset-softazure #quad-cep-root select.quad-select,
+body.preset-softazure #quad-cep-root textarea.quad-input,
+body.preset-silvergray #quad-cep-root input.k8s-input,
+body.preset-silvergray #quad-cep-root select.k8s-select,
+body.preset-silvergray #quad-cep-root input.quad-input,
+body.preset-silvergray #quad-cep-root select.quad-select,
+body.preset-silvergray #quad-cep-root textarea.quad-input {
+    background-color: #ffffff !important;
+    border-color: #ccd3db !important;
+    color: #1f2c33 !important;
+}
+
+#quad-cep-root .k8s-filter-field input#filter_search {
+    width: 180px;
+    max-width: 100%;
+}
+
+#quad-cep-root .k8s-filter-field select.k8s-select {
+    max-width: 215px;
+}
+
+#quad-cep-root .k8s-filter-actions,
+.k8s-filter-actions {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    margin-left: auto !important;
+}
+
+/* ==========================================================================
+   8. Button Styles Aligned with Zabbix 7.0 & GUI Plus (HostViewPlus)
+   ========================================================================== */
+
+/* Primary Action Button (Solid Vivid Blue, e.g. Apply, Create Rule) */
+#quad-cep-root .btn,
+#quad-cep-root .btn:link,
+#quad-cep-root .btn:visited,
+#quad-cep-root a.btn,
+#quad-cep-root .k8s-filter-actions .btn,
+.k8s-container .btn,
+.k8s-filter-actions .btn,
+.k8s-btn-primary {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 24px;
+    height: 24px !important;
+    line-height: 1 !important;
+    padding: 0 12px !important;
+    font-family: inherit !important;
+    font-size: 11.5px !important;
+    font-weight: 600 !important;
+    text-align: center !important;
+    vertical-align: middle !important;
+    color: #ffffff !important;
+    background-color: #1e87e7 !important;
+    border: 1px solid #1e87e7 !important;
+    border-radius: 3px !important;
+    cursor: pointer;
+    text-decoration: none !important;
+    box-sizing: border-box !important;
+    transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+#quad-cep-root .btn:hover,
+#quad-cep-root a.btn:hover,
+#quad-cep-root .k8s-filter-actions .btn:hover,
+.k8s-container .btn:hover,
+.k8s-filter-actions .btn:hover,
+.k8s-btn-primary:hover {
+    background-color: #1674c9 !important;
+    border: 1px solid #1674c9 !important;
+    color: #ffffff !important;
+    text-decoration: none !important;
+}
+
+#quad-cep-root .btn:focus,
+#quad-cep-root .btn:active,
+#quad-cep-root a.btn:focus,
+#quad-cep-root a.btn:active,
+.k8s-container .btn:focus,
+.k8s-container .btn:active,
+.k8s-filter-actions .btn:focus,
+.k8s-filter-actions .btn:active {
+    background-color: #1674c9 !important;
+    border: 1px solid #1674c9 !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 0 2px rgba(30, 135, 227, 0.35) !important;
+    outline: none;
+}
+
+/* Secondary Button / Link (Bordered, e.g. Problems, Reset, Header Actions, Refresh) */
+#quad-cep-root .btn-alt,
+#quad-cep-root .btn-alt:link,
+#quad-cep-root .btn-alt:visited,
+#quad-cep-root a.btn-alt,
+#quad-cep-root a.btn-alt:link,
+#quad-cep-root a.btn-alt:visited,
+#quad-cep-root button.btn-alt,
+#quad-cep-root .k8s-header-actions .btn-alt,
+#quad-cep-root .k8s-header-actions a.btn-alt,
+#quad-cep-root .k8s-header-actions button.btn-alt,
+.k8s-container .btn-alt,
+.k8s-filter-actions .btn-alt,
+.k8s-header-actions .btn-alt {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 4px;
+    min-width: 24px;
+    height: 24px !important;
+    line-height: 1 !important;
+    padding: 0 11px !important;
+    font-family: inherit !important;
+    font-size: 11.5px !important;
+    font-weight: 500 !important;
+    text-align: center !important;
+    vertical-align: middle !important;
+    color: var(--cep-btn-alt-text) !important;
+    background-color: var(--cep-btn-alt-bg) !important;
+    border: 1px solid var(--cep-btn-alt-border) !important;
+    border-radius: 3px !important;
+    cursor: pointer;
+    text-decoration: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+    box-sizing: border-box !important;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+#quad-cep-root .btn-alt:hover,
+#quad-cep-root .btn-alt:focus,
+#quad-cep-root .btn-alt:active,
+#quad-cep-root a.btn-alt:hover,
+#quad-cep-root a.btn-alt:focus,
+#quad-cep-root a.btn-alt:active,
+#quad-cep-root button.btn-alt:hover,
+#quad-cep-root button.btn-alt:focus,
+#quad-cep-root button.btn-alt:active,
+#quad-cep-root .k8s-header-actions .btn-alt:hover,
+#quad-cep-root .k8s-header-actions .btn-alt:focus,
+#quad-cep-root .k8s-header-actions a.btn-alt:hover,
+#quad-cep-root .k8s-header-actions a.btn-alt:focus,
+#quad-cep-root .k8s-header-actions button.btn-alt:hover,
+#quad-cep-root .k8s-header-actions button.btn-alt:focus,
+.k8s-container .btn-alt:hover,
+.k8s-container .btn-alt:focus,
+.k8s-filter-actions .btn-alt:hover,
+.k8s-filter-actions .btn-alt:focus,
+.k8s-header-actions .btn-alt:hover,
+.k8s-header-actions .btn-alt:focus {
+    background-color: var(--cep-btn-alt-hover-bg) !important;
+    border: 1px solid var(--cep-btn-alt-hover-border) !important;
+    color: var(--cep-btn-alt-hover-text) !important;
+    text-decoration: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+#quad-cep-root .btn-alt.cep-btn-danger-hover:hover,
+#quad-cep-root .btn-alt.cep-btn-danger-hover:focus,
+.k8s-container .btn-alt.cep-btn-danger-hover:hover,
+.k8s-container .btn-alt.cep-btn-danger-hover:focus {
+    background-color: #dc2626 !important;
+    border-color: #dc2626 !important;
+    color: #ffffff !important;
+}
+
+/* Compact Table Action Buttons (HostViewPlus Style: Identical to Kubernetes & VMware) */
+#quad-cep-root .k8s-action-btn,
+#quad-cep-root .k8s-action-btn:link,
+#quad-cep-root .k8s-action-btn:visited,
+#quad-cep-root .k8s-table .btn-link,
+.k8s-action-btn,
+.k8s-table .btn-link {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 4px;
+    min-width: 22px !important;
+    padding: 0 7px !important;
+    height: 20px !important;
+    line-height: 1 !important;
+    font-family: inherit !important;
+    font-size: 11px;
+    font-weight: 500;
+    text-align: center !important;
+    vertical-align: middle !important;
+    border-radius: 3px;
+    border: 1px solid var(--cep-action-btn-border) !important;
+    background-color: var(--cep-action-btn-bg) !important;
+    color: var(--cep-action-btn-text) !important;
+    text-decoration: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+    transition: all 0.15s ease;
+    margin: 1px 2px;
+    box-sizing: border-box !important;
+    cursor: pointer;
+}
+
+#quad-cep-root .k8s-action-btn:hover,
+#quad-cep-root .k8s-action-btn:focus,
+#quad-cep-root .k8s-action-btn:active,
+#quad-cep-root .k8s-table .btn-link:hover,
+#quad-cep-root .k8s-table .btn-link:focus,
+.k8s-action-btn:hover,
+.k8s-action-btn:focus,
+.k8s-table .btn-link:hover,
+.k8s-table .btn-link:focus {
+    background-color: var(--cep-action-btn-hover-bg) !important;
+    border: 1px solid var(--cep-action-btn-hover-border) !important;
+    color: var(--cep-action-btn-hover-text) !important;
+    text-decoration: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+#quad-cep-root .k8s-action-btn.cep-action-btn-danger:hover,
+#quad-cep-root .k8s-action-btn.cep-action-btn-danger:focus,
+#quad-cep-root .k8s-action-btn.cep-action-btn-danger:active,
+.k8s-action-btn.cep-action-btn-danger:hover,
+.k8s-action-btn.cep-action-btn-danger:focus,
+.k8s-action-btn.cep-action-btn-danger:active {
+    background-color: #dc2626 !important;
+    border-color: #dc2626 !important;
+    color: #ffffff !important;
+}
+
+/* Ensure hidden / inline display:none always wins over button/badge !important display rules */
+#quad-cep-root#quad-cep-root [hidden],
+#quad-cep-root#quad-cep-root .is-hidden,
+#quad-cep-root#quad-cep-root [style*="display: none"],
+#quad-cep-root#quad-cep-root [style*="display:none"] {
+    display: none !important;
+}
+
+/* ==========================================================================
+   9. Tables & List Views (Edge-to-Edge Sticky Header like Kubernetes & VMware)
+   ========================================================================== */
+
+#quad-cep-root .table-forms-container,
+.k8s-container .table-forms-container {
+    border-radius: 6px;
+    margin-bottom: 16px;
+    padding: 0 !important;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+    background-color: var(--k8s-card-bg);
+    border: 1px solid var(--k8s-card-border);
+}
+
+#cep-pipeline-table-container,
+#quad-cep-root .cep-window-card,
+#quad-cep-root .cep-inspector-pane .table-forms-container {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.k8s-container table.list-table,
+.k8s-table {
+    width: 100%;
+    max-width: 100%;
+    border: none;
+    margin: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+#quad-cep-root table.list-table thead th,
+#quad-cep-root .k8s-table thead th,
+.k8s-container table.list-table thead th,
+.k8s-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 15;
+    background-color: var(--k8s-card-bg);
+    font-size: 10.5px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.03em !important;
+    padding: 9px 10px !important;
+    white-space: nowrap;
+    color: var(--k8s-text-muted) !important;
+    border-bottom: 1px solid var(--k8s-card-border);
+    box-shadow: inset 0 -1px 0 var(--k8s-card-border), 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+html[theme="blue-theme"] #quad-cep-root table.list-table thead th,
+body.theme-blue #quad-cep-root table.list-table thead th,
+html[theme="blue-theme"] #quad-cep-root .k8s-table thead th,
+body.theme-blue #quad-cep-root .k8s-table thead th,
+html[theme="hc-light"] #quad-cep-root table.list-table thead th,
+body.theme-hc-light #quad-cep-root table.list-table thead th,
+html[theme="hc-light"] #quad-cep-root .k8s-table thead th,
+body.theme-hc-light #quad-cep-root .k8s-table thead th,
+body.preset-softazure #quad-cep-root table.list-table thead th,
+body.preset-softazure #quad-cep-root .k8s-table thead th,
+body.preset-silvergray #quad-cep-root table.list-table thead th,
+body.preset-silvergray #quad-cep-root .k8s-table thead th {
+    background-color: var(--k8s-card-bg, #f8fafc);
+    border-bottom: 1px solid var(--k8s-card-border, #dfe4e8);
+    box-shadow: inset 0 -1px 0 var(--k8s-card-border, #dfe4e8), 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+#quad-cep-root table.list-table.k8s-table tbody td,
+#quad-cep-root table.list-table td,
+#quad-cep-root .k8s-table td,
+.k8s-container table.list-table td,
+.k8s-table td {
+    padding: 8px 10px !important;
+    vertical-align: middle !important;
+    font-family: var(--guiextra-font-family, "Lato", "Inter", Arial, sans-serif) !important;
+    font-size: 12px !important;
+    color: var(--k8s-text) !important;
+    line-height: 1.35 !important;
+}
+
+/* Execution Pipeline Table Compact Responsive Sizing */
+#quad-cep-root #cep-pipeline-table thead th {
+    padding: 9px 8px !important;
+}
+
+#quad-cep-root #cep-pipeline-table tbody td {
+    padding: 8px 8px !important;
+}
+
+#quad-cep-root #cep-pipeline-table thead th:first-child,
+#quad-cep-root #cep-pipeline-table tbody td:first-child {
+    padding-left: 12px !important;
+}
+
+#quad-cep-root #cep-pipeline-table thead th:last-child,
+#quad-cep-root #cep-pipeline-table tbody td:last-child {
+    padding-right: 12px !important;
+}
+
+#quad-cep-root #cep-pipeline-table .cep-col-order {
+    width: 52px;
+    white-space: nowrap;
+}
+
+#quad-cep-root #cep-pipeline-table .cep-col-rule {
+    min-width: 175px;
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
+
+#quad-cep-root #cep-pipeline-table .cep-col-window {
+    width: 198px;
+    min-width: 188px;
+}
+
+#quad-cep-root #cep-pipeline-table .cep-window-badge {
+    margin: 0 !important;
+    padding: 2px 7px !important;
+    max-width: none;
+    white-space: nowrap !important;
+    line-height: 1.35 !important;
+}
+
+#quad-cep-root #cep-pipeline-table .cep-col-filter {
+    width: 165px;
+    min-width: 115px;
+    max-width: 220px;
+}
+
+#quad-cep-root #cep-pipeline-table .cep-col-affected {
+    width: 170px;
+    min-width: 120px;
+}
+
+#quad-cep-root .cep-no-events-text,
+.quad-cep-container .cep-no-events-text {
+    font-size: 11.5px;
+    color: var(--k8s-text-muted);
+    white-space: nowrap;
+}
+
+#quad-cep-root #cep-pipeline-table .cep-col-flow,
+#quad-cep-root #cep-pipeline-table .cep-col-status,
+#quad-cep-root #cep-pipeline-table .cep-col-actions {
+    width: 1%;
+    white-space: nowrap;
+}
+
+#quad-cep-root #cep-pipeline-table .status-badge {
+    padding: 2px 7px !important;
+}
+
+#quad-cep-root .cep-status-cell {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+}
+
+.k8s-row-critical {
+    background-color: rgba(239, 68, 68, 0.08) !important;
+}
+
+.k8s-row-warning {
+    background-color: rgba(245, 158, 11, 0.08) !important;
+}
+
+.cep-row-disabled {
+    opacity: 0.68;
+}
+
+#quad-cep-root .k8s-cluster-link,
+#quad-cep-root .k8s-cluster-link:link,
+#quad-cep-root .k8s-cluster-link:visited,
+.k8s-cluster-link,
+.k8s-cluster-link:link,
+.k8s-cluster-link:visited {
+    color: var(--cep-link-color) !important;
+    text-decoration: none !important;
+    border-bottom: none !important;
+    font-family: var(--guiextra-font-family, "Lato", "Inter", Arial, sans-serif) !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    line-height: 1.35 !important;
+}
+
+#quad-cep-root .k8s-cluster-link:hover,
+#quad-cep-root .k8s-cluster-link:focus,
+#quad-cep-root .k8s-cluster-link:active,
+.k8s-cluster-link:hover,
+.k8s-cluster-link:focus,
+.k8s-cluster-link:active {
+    color: var(--cep-link-hover-color) !important;
+    text-decoration: underline !important;
+    border-bottom: none !important;
+}
+
+#quad-cep-root .k8s-subtext,
+.k8s-subtext {
+    color: var(--k8s-text-muted) !important;
+    font-family: var(--guiextra-font-family, "Lato", "Inter", Arial, sans-serif) !important;
+    font-size: 11px !important;
+    font-weight: 400 !important;
+    line-height: 1.35 !important;
+    margin-top: 2px !important;
+}
+
+#quad-cep-root .cep-target-filter-text {
+    font-family: var(--guiextra-font-family, "Lato", "Inter", Arial, sans-serif) !important;
+    font-size: 11.5px !important;
+    font-weight: 400 !important;
+    color: var(--k8s-text) !important;
+    line-height: 1.35 !important;
+    overflow-wrap: break-word;
+    word-break: break-word;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+#quad-cep-root td.cep-td-actions {
+    white-space: nowrap !important;
+}
+
+#quad-cep-root .cep-actions-cell {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 3px !important;
+    flex-wrap: nowrap !important;
+    white-space: nowrap !important;
+}
+
+#quad-cep-root .cep-actions-cell .k8s-action-btn {
+    margin: 0 !important;
+    padding: 0 6px !important;
+    font-size: 11px !important;
+}
+
+@media (max-width: 1220px) {
+    #quad-cep-root #cep-pipeline-table thead th,
+    #quad-cep-root #cep-pipeline-table tbody td {
+        padding: 7px 6px !important;
+    }
+
+    #quad-cep-root td.cep-td-actions {
+        white-space: normal !important;
+    }
+
+    #quad-cep-root .cep-actions-cell {
+        flex-wrap: wrap !important;
+        white-space: normal !important;
+        max-width: 114px;
+    }
+}
+
+.k8s-empty-row,
+.k8s-container .nothing-to-show {
+    text-align: center;
+    padding: 24px !important;
+    color: var(--k8s-text-muted);
+    font-style: normal;
+}
+
+/* ==========================================================================
+   10. Tab Content Wrapper & Smooth Loading Overlay (Zero Layout Shift)
+   ========================================================================== */
+
+.k8s-tab-content-wrapper,
+.quad-tab-content-wrapper {
+    position: relative;
+    min-height: 420px;
+}
+
+.k8s-tab-loading-overlay,
+.quad-tab-loading-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(18, 24, 38, 0.45);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    border-radius: 6px;
+    transition: opacity 0.2s ease;
+}
+
+html[theme="blue-theme"] .k8s-tab-loading-overlay,
+html[theme="blue-theme"] .quad-tab-loading-overlay,
+body.theme-blue .k8s-tab-loading-overlay,
+body.theme-blue .quad-tab-loading-overlay {
+    background: rgba(245, 247, 250, 0.65);
+}
+
+.k8s-spinner-card,
+.quad-spinner-card {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 22px;
+    background: var(--k8s-card-bg, #1a2234);
+    border: 1px solid var(--k8s-card-border, rgba(255, 255, 255, 0.15));
+    border-radius: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    color: var(--k8s-text-primary, #ffffff);
+    font-size: 13px;
+    font-weight: 500;
+    pointer-events: auto;
+}
+
+html[theme="blue-theme"] .k8s-spinner-card,
+html[theme="blue-theme"] .quad-spinner-card,
+body.theme-blue .k8s-spinner-card,
+body.theme-blue .quad-spinner-card {
+    background: #ffffff;
+    border-color: #cbd5e1;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    color: #1e293b;
+}
+
+.k8s-spinner,
+.quad-spinner {
+    width: 22px;
+    height: 22px;
+    border: 3px solid rgba(255, 255, 255, 0.2);
+    border-top-color: var(--link-color, #3ba5df);
+    border-radius: 50%;
+    animation: k8s-spin 0.8s linear infinite;
+}
+
+html[theme="blue-theme"] .k8s-spinner,
+html[theme="blue-theme"] .quad-spinner,
+body.theme-blue .k8s-spinner,
+body.theme-blue .quad-spinner {
+    border-color: rgba(0, 136, 204, 0.2);
+    border-top-color: #0088cc;
+}
+
+@keyframes k8s-spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ==========================================================================
+   11. Execution Pipeline Table & Drag-and-Drop Specifics
+   ========================================================================== */
+
+.cep-order-cell {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+#quad-cep-root .cep-seq-badge {
+    margin: 0 !important;
+    padding: 1px 5px !important;
+}
+
+.cep-drag-handle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 18px;
+    border-radius: 3px;
+    background: var(--k8s-item-bg);
+    border: 1px solid var(--k8s-item-border);
+    color: var(--k8s-text-muted);
+    font-family: monospace;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: grab;
+    user-select: none;
+}
+
+.cep-drag-handle:hover {
+    color: var(--k8s-text-primary);
+    border-color: var(--cep-link-color);
+}
+
+.cep-drag-handle.is-disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+}
+
+.cep-drag-handle.is-disabled:hover {
+    color: var(--k8s-text-muted);
+    border-color: var(--k8s-item-border);
+}
+
+#quad-cep-root .cep-window-subtext {
+    font-size: 10.5px !important;
+    margin-top: 3px !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 148px;
+}
+
+.cep-pipeline-row.is-dragging {
+    opacity: 0.45;
+}
+
+.cep-pipeline-row.drag-over-top td {
+    border-top: 2px solid #1e87e7 !important;
+}
+
+.cep-pipeline-row.drag-over-bottom td {
+    border-bottom: 2px solid #1e87e7 !important;
+}
+
+.cep-affected-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+    margin-bottom: 0;
+}
+
+#quad-cep-root #cep-pipeline-table .cep-affected-badges .k8s-tag {
+    margin: 0 !important;
+    padding: 1px 5px !important;
+    font-size: 10px !important;
+    line-height: 14px !important;
+}
+
+.cep-badge-btn {
+    cursor: pointer;
+    font-family: inherit;
+}
+
+/* Toast Notification Banner */
+.cep-toast-banner {
+    position: fixed;
+    top: 16px;
+    right: 20px;
+    z-index: 12000;
+    padding: 10px 16px;
+    border-radius: 6px;
+    background-color: #059669;
+    border: 1px solid #5ccfab;
+    color: #ffffff;
+    font-size: 12.5px;
+    font-weight: 600;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+}
+
+.cep-toast-banner.is-error {
+    background-color: #dc2626;
+    border-color: #fb5b5b;
+}
+
+/* ==========================================================================
+   12. Modals (View 2 Inspector, View 3 Wizard, View 4 Pro Editor)
+   ========================================================================== */
+
+.quad-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 12, 20, 0.65);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.quad-modal-dialog {
+    background: var(--k8s-modal-bg);
+    border: 1px solid var(--k8s-modal-border);
+    border-radius: 8px;
+    width: 100%;
+    max-width: 980px;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+    color: var(--k8s-text);
+}
+
+.quad-modal-dialog.cep-modal-xl {
+    max-width: 1180px;
+}
+
+.quad-modal-dialog.cep-modal-xxl {
+    max-width: 1360px;
+    width: 96vw;
+}
+
+.quad-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--k8s-card-header-border);
+    background: var(--k8s-surface-subtle);
+}
+
+.cep-modal-title-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+#quad-cep-root .quad-modal-title,
+.quad-cep-container .quad-modal-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    text-transform: none !important;
+    letter-spacing: normal !important;
+    color: var(--k8s-text-primary);
+}
+
+#quad-cep-root .cep-modal-step-muted {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--k8s-text-muted);
+    text-transform: none;
+}
+
+.cep-modal-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#quad-cep-root button.quad-modal-close,
+#quad-cep-root button.quad-modal-close:hover,
+#quad-cep-root button.quad-modal-close:focus,
+#quad-cep-root button.quad-modal-close:focus-visible,
+#quad-cep-root button.quad-modal-close:active,
+#quad-cep-root .quad-modal-close,
+#quad-cep-root .quad-modal-close:hover,
+#quad-cep-root .quad-modal-close:focus,
+#quad-cep-root .quad-modal-close:focus-visible,
+#quad-cep-root .quad-modal-close:active {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 26px !important;
+    height: 26px !important;
+    min-width: 26px !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    border: 0 !important;
+    border-color: transparent !important;
+    border-radius: 4px !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+    font-size: 20px !important;
+    font-weight: 400 !important;
+    line-height: 1 !important;
+    color: var(--k8s-text-muted) !important;
+    cursor: pointer !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    appearance: none !important;
+    -webkit-appearance: none !important;
+}
+
+#quad-cep-root button.quad-modal-close:hover,
+#quad-cep-root .quad-modal-close:hover {
+    color: var(--k8s-text-primary) !important;
+    background-color: var(--k8s-surface-hover) !important;
+}
+
+.quad-modal-body {
+    padding: 16px 20px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    flex: 1;
+}
+
+.quad-modal-footer {
+    padding: 12px 20px;
+    border-top: 1px solid var(--k8s-card-header-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    background: var(--k8s-surface-subtle);
+}
+
+.cep-footer-left {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.cep-reset-win-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    color: var(--k8s-pill-text);
+    padding: 3px 8px;
+    border-radius: 4px;
+    background-color: var(--k8s-pill-bg);
+    border: 1px solid #d97706;
+}
+
+.cep-footer-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+}
+
+/* ==========================================================================
+   13. View 2: Rule Inspector Modal
+   ========================================================================== */
+
+.cep-inspector-pane {
+    display: none;
+}
+
+.cep-inspector-pane.is-active {
+    display: block;
+}
+
+.cep-window-card {
+    background: var(--k8s-card-bg);
+    border: 1px solid var(--k8s-card-border);
+    border-radius: 6px;
+    margin-bottom: 14px;
+    overflow: hidden;
+}
+
+.cep-window-card-header {
+    padding: 10px 14px;
+    background: var(--k8s-surface-subtle);
+    border-bottom: 1px solid var(--k8s-card-border);
+}
+
+.cep-window-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+}
+
+.cep-window-meta-sep {
+    color: var(--k8s-text-muted);
+    opacity: 0.5;
+}
+
+.cep-mono {
+    font-family: inherit;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+#quad-cep-root .cep-window-group-val {
+    font-family: inherit;
+    font-weight: 500;
+    color: var(--k8s-text-primary);
+}
+
+#quad-cep-root .cep-window-table-wrap {
+    margin-top: 10px;
+}
+
+#quad-cep-root .cep-window-table-wrap table.list-table {
+    font-family: inherit;
+}
+
+.cep-audit-changes-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+/* ==========================================================================
+   14. View 3: Guided 8-Scenario Wizard Modal
+   ========================================================================== */
+
+.cep-step-section-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--k8s-text-muted);
+    margin-bottom: 10px;
+}
+
+.cep-scenario-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 12px;
+}
+
+.cep-scenario-grid-primary {
+    grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+}
+
+.cep-scenario-card-primary {
+    border-left: 3px solid #2563eb;
+}
+
+.cep-scenario-num-hint {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--k8s-text-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.cep-adv-scenarios-bar {
+    margin: 14px 0 10px 0;
+    display: flex;
+    align-items: center;
+}
+
+#quad-cep-root .cep-adv-toggle-btn {
+    height: 26px !important;
+    padding: 0 14px !important;
+    font-weight: 600 !important;
+}
+
+.cep-wizard-advanced-section {
+    padding-top: 8px;
+    border-top: 1px dashed var(--k8s-card-border);
+}
+
+.cep-scenario-card {
+    background: var(--k8s-item-bg);
+    border: 1px solid var(--k8s-item-border);
+    border-radius: 6px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.cep-scenario-card:hover {
+    background: var(--k8s-surface-hover);
+    border-color: var(--cep-link-color);
+}
+
+.cep-scenario-card:hover .k8s-cluster-link {
+    color: var(--cep-link-hover-color) !important;
+    text-decoration: underline !important;
+}
+
+.cep-scenario-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.cep-scenario-title {
+    margin: 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--k8s-text-primary);
+    line-height: 1.3;
+    flex: 1;
+}
+
+.cep-scenario-desc {
+    margin: 0 0 12px 0;
+    font-size: 11.5px;
+    color: var(--k8s-text-muted);
+    line-height: 1.45;
+    flex: 1;
+}
+
+.cep-scenario-card-footer {
+    padding-top: 8px;
+    border-top: 1px solid var(--k8s-item-border);
+    text-align: right;
+}
+
+.cep-wizard-selected-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    background: var(--k8s-item-bg);
+    border: 1px solid var(--k8s-item-border);
+    border-left: 3px solid #1e87e7;
+    border-radius: 6px;
+    margin-bottom: 14px;
+}
+
+.cep-wizard-selected-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    min-width: 0;
+}
+
+.cep-wizard-selected-heading {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 13.5px;
+    color: var(--k8s-text-primary);
+}
+
+.cep-wizard-selected-subtitle {
+    font-size: 11.5px;
+    color: var(--k8s-text-muted);
+    line-height: 1.35;
+}
+
+.cep-wizard-banner-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+#quad-cep-root .cep-convert-pro-link,
+.quad-cep-container .cep-convert-pro-link {
+    font-size: 11.5px !important;
+    font-weight: 600 !important;
+    white-space: nowrap;
+}
+
+.cep-wizard-split {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(360px, 2fr);
+    gap: 16px;
+    align-items: start;
+    width: 100%;
+}
+
+.cep-wizard-inputs-col {
+    min-width: 0;
+    width: 100%;
+}
+
+.cep-wizard-visualizer-col {
+    min-width: 0;
+    position: sticky;
+    top: 0;
+}
+
+@media (max-width: 1024px) {
+    .cep-wizard-split {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .cep-wizard-visualizer-col {
+        position: static;
+    }
+}
+
+.cep-form-section {
+    background: var(--k8s-item-bg);
+    border: 1px solid var(--k8s-item-border);
+    border-radius: 6px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+}
+
+.cep-section-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.cep-field-label {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--k8s-text-primary);
+    margin-bottom: 6px;
+}
+
+.cep-req {
+    color: #ef4444;
+}
+
+.cep-field-hint {
+    display: block;
+    font-size: 11px;
+    color: var(--k8s-text-muted);
+    margin-top: 4px;
+}
+
+.cep-input-full {
+    width: 100%;
+}
+
+.cep-input-md {
+    width: 240px;
+    max-width: 100%;
+}
+
+.cep-input-sm {
+    width: 155px;
+    max-width: 100%;
+}
+
+.cep-input-xs {
+    width: 90px;
+}
+
+.cep-inline-fields {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: flex-end;
+}
+
+.cep-radio-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.cep-radio-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 12px;
+    padding: 6px 8px;
+    border-radius: 4px;
+    background: var(--k8s-surface-subtle);
+    border: 1px solid var(--k8s-item-border);
+    cursor: pointer;
+}
+
+.cep-sub-panel {
+    margin-top: 10px;
+    padding: 10px;
+    background: var(--k8s-surface-subtle);
+    border: 1px dashed var(--k8s-card-border);
+    border-radius: 5px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.cep-check-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+}
+
+.cep-check-label,
+.cep-radio-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+/* Condition Builder Rows */
+.cep-conditions-builder {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.cep-cond-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 8px;
+    background: var(--k8s-surface-subtle);
+    border: 1px solid var(--k8s-item-border);
+    border-radius: 4px;
+}
+
+/* Deterministic Mapping Preview Card */
+.cep-mapping-preview-card {
+    background: var(--k8s-item-bg);
+    border: 1px solid var(--k8s-item-border);
+    border-radius: 6px;
+    overflow: hidden;
+    position: sticky;
+    top: 0;
+}
+
+.cep-mapping-preview-header {
+    padding: 10px 14px;
+    background: var(--k8s-surface-subtle);
+    border-bottom: 1px solid var(--k8s-item-border);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+}
+
+.cep-mapping-preview-body {
+    padding: 12px 14px;
+    font-size: 12px;
+}
+
+.cep-preview-kv {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 0;
+    border-bottom: 1px solid var(--k8s-item-border);
+    font-size: 11.5px;
+}
+
+.cep-preview-ops {
+    margin-top: 10px;
+}
+
+.cep-preview-op-item {
+    padding: 7px 9px;
+    background: var(--k8s-surface-subtle);
+    border: 1px solid var(--k8s-item-border);
+    border-left: 3px solid #1e87e7;
+    border-radius: 4px;
+    margin-bottom: 6px;
+    font-size: 11px;
+    line-height: 1.45;
+}
+
+/* ==========================================================================
+   15. View 4: Pro Event Processing Editor Modal (Lifecycle Timeline & Guardrails)
+   ========================================================================== */
+
+.cep-pro-block {
+    background: var(--k8s-item-bg);
+    border: 1px solid var(--k8s-item-border);
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin-bottom: 12px;
+}
+
+#quad-cep-root .cep-pro-block-title {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: none !important;
+    letter-spacing: normal;
+    color: var(--k8s-text-primary);
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--k8s-item-border);
+}
+
+#quad-cep-root .cep-pro-top-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: flex-end;
+    margin-bottom: 8px;
+}
+
+#quad-cep-root .cep-pro-flags-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 12px;
+}
+
+.cep-pro-field-grow {
+    flex: 1;
+    min-width: 240px;
+}
+
+.cep-pro-field-compact {
+    display: flex;
+    flex-direction: column;
+}
+
+.cep-pro-check-align {
+    padding-bottom: 4px;
+}
+
+.cep-pro-conditions-bar {
+    padding-top: 10px;
+    border-top: 1px solid var(--k8s-item-border);
+}
+
+/* Window Mode Segmented Buttons */
+.cep-window-mode-selector {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+}
+
+#quad-cep-root .cep-pro-wm-help-strip {
+    margin: 4px 0 8px 0;
+    padding: 7px 11px;
+    border-radius: 5px;
+    background: var(--k8s-surface-subtle);
+    border: 1px solid var(--k8s-item-border);
+    border-left: 3px solid #1e87e7;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+#quad-cep-root .cep-pro-wm-help-lead {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--k8s-text-primary);
+    line-height: 1.4;
+}
+
+#quad-cep-root .cep-pro-wm-help-detail {
+    font-size: 11.5px;
+    color: var(--k8s-text-muted);
+    line-height: 1.4;
+}
+
+#quad-cep-root .cep-pro-wm-help-strip code {
+    font-family: monospace;
+    font-size: 11px;
+    padding: 1px 5px;
+    border-radius: 3px;
+    background: var(--k8s-card-bg);
+    border: 1px solid var(--k8s-card-border);
+    color: var(--k8s-text-primary);
+}
+
+#quad-cep-root .cep-pro-wm-help-lead strong,
+#quad-cep-root .cep-pro-wm-help-detail strong {
+    color: var(--k8s-text-primary);
+    font-weight: 700;
+}
+
+#quad-cep-root button.cep-wm-btn,
+#quad-cep-root button.cep-wm-btn:focus,
+#quad-cep-root button.cep-wm-btn:active,
+.quad-cep-container .cep-wm-btn,
+.cep-wm-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: 28px !important;
+    min-height: 28px !important;
+    padding: 0 14px !important;
+    border-radius: 4px;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+    text-align: center !important;
+    vertical-align: middle !important;
+    box-sizing: border-box !important;
+    background: var(--k8s-surface-subtle) !important;
+    border: 1px solid var(--k8s-card-border) !important;
+    color: var(--k8s-text) !important;
+    box-shadow: none !important;
+    outline: none !important;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+#quad-cep-root button.cep-wm-btn:hover,
+.quad-cep-container .cep-wm-btn:hover,
+.cep-wm-btn:hover {
+    background: var(--k8s-surface-hover) !important;
+    color: var(--k8s-text-primary) !important;
+}
+
+#quad-cep-root button.cep-wm-btn.is-active,
+#quad-cep-root button.cep-wm-btn.is-active:focus,
+.quad-cep-container .cep-wm-btn.is-active,
+.cep-wm-btn.is-active {
+    background: #1e87e7 !important;
+    border-color: #1e87e7 !important;
+    color: #ffffff !important;
+    box-shadow: none !important;
+}
+
+#quad-cep-root button.cep-wm-btn.is-active:hover,
+.quad-cep-container .cep-wm-btn.is-active:hover,
+.cep-wm-btn.is-active:hover {
+    background: #1674c9 !important;
+    border-color: #1674c9 !important;
+    color: #ffffff !important;
+    box-shadow: none !important;
+}
+
+.cep-pro-window-params {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+    padding: 10px 12px;
+    background: var(--k8s-surface-subtle);
+    border: 1px solid var(--k8s-item-border);
+    border-radius: 5px;
+}
+
+.cep-pro-param-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cep-pro-param-item .cep-field-label {
+    margin-bottom: 0;
+}
+
+.cep-pro-script-box {
+    margin-top: 10px;
+}
+
+#quad-cep-root textarea.quad-input.cep-code-textarea,
+#quad-cep-root .cep-code-textarea,
+.cep-code-textarea {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 95px !important;
+    font-family: monospace !important;
+    font-size: 12px !important;
+    line-height: 1.45 !important;
+    padding: 8px 10px !important;
+    background-color: var(--k8s-item-bg) !important;
+    border: 1px solid var(--k8s-item-border) !important;
+    color: var(--k8s-text) !important;
+    border-radius: 4px !important;
+}
+
+/* 3-Stage Chronological Operations Timeline */
+.cep-stage-box {
+    border: 1px solid var(--k8s-card-border);
+    border-radius: 6px;
+    margin-bottom: 10px;
+    overflow: hidden;
+    background: var(--k8s-surface-subtle);
+}
+
+#quad-cep-root .cep-stage-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    background: var(--k8s-item-bg);
+    border-bottom: 1px solid var(--k8s-item-border);
+    flex-wrap: nowrap;
+    gap: 8px;
+}
+
+#quad-cep-root .cep-stage-header .js-pro-add-op {
+    margin-left: auto;
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.cep-stage-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 12px;
+}
+
+.cep-stage-sub {
+    font-size: 11px;
+    color: var(--k8s-text-muted);
+}
+
+.cep-stage-ops-list {
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.cep-pro-op-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 10px;
+    background: var(--k8s-card-bg);
+    border: 1px solid var(--k8s-card-border);
+    border-radius: 4px;
+    font-size: 11.5px;
+}
+
+#quad-cep-root .cep-pro-op-main-row select.quad-select {
+    height: 26px !important;
+    min-height: 26px !important;
+    font-size: 11.5px !important;
+    padding: 2px 20px 2px 6px !important;
+}
+
+#quad-cep-root select.cep-op-select,
+.quad-cep-container select.cep-op-select {
+    width: auto !important;
+    min-width: 115px;
+    max-width: none !important;
+}
+
+#quad-cep-root select.cep-op-select-compact,
+.quad-cep-container select.cep-op-select-compact {
+    width: auto !important;
+    min-width: 110px;
+    max-width: none !important;
+}
+
+#quad-cep-root .cep-pro-op-conds-wrap select.quad-select,
+#quad-cep-root .cep-pro-op-conds-wrap input.quad-input {
+    height: 26px !important;
+    min-height: 26px !important;
+    line-height: 18px !important;
+    font-size: 11.5px !important;
+    padding: 3px 8px !important;
+}
+
+#quad-cep-root .cep-pro-op-conds-wrap select.quad-select {
+    padding-right: 26px !important;
+    width: auto !important;
+    max-width: none !important;
+}
+
+.cep-pro-op-conds-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    width: 100%;
+    margin-top: 4px;
+    padding-top: 4px;
+    border-top: 1px dashed var(--k8s-item-border);
+}
+
+/* Validation Guardrails Alerts */
+.cep-validation-container {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.cep-guardrail-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 9px 12px;
+    border-radius: 5px;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.cep-guardrail-alert.is-error {
+    background: rgba(231, 76, 60, 0.08);
+    border-left: 3px solid #e74c3c;
+}
+
+.cep-guardrail-alert.is-warning {
+    background: rgba(241, 196, 15, 0.08);
+    border-left: 3px solid #f1c40f;
+}
+
+.cep-guardrail-alert.is-info,
+.cep-guardrail-alert.is-notice {
+    background: rgba(0, 136, 204, 0.08);
+    border-left: 3px solid #0088cc;
+}
+
+/* ==========================================================================
+   15.1 Pro Editor Split Workspace & Sticky Window Mode Bar
+   ========================================================================== */
+
+#quad-cep-root .cep-pro-workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(350px, 1fr);
+    gap: 16px;
+    align-items: start;
+    width: 100%;
+}
+
+#quad-cep-root .cep-pro-workspace.is-flow-collapsed {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+#quad-cep-root .cep-pro-editor-col {
+    min-width: 0;
+}
+
+#quad-cep-root .cep-pro-visualizer-col {
+    min-width: 0;
+    position: sticky;
+    top: 0;
+}
+
+#quad-cep-root .cep-window-mode-sticky-bar {
+    position: sticky;
+    top: -16px;
+    z-index: 25;
+    background: var(--k8s-modal-bg);
+    padding-top: 4px;
+    padding-bottom: 4px;
+    margin-bottom: 4px;
+    border-bottom: 1px solid var(--k8s-item-border);
+}
+
+#quad-cep-root #cep-btn-toggle-pro-flow.is-active {
+    border-color: #1e87e7 !important;
+    color: var(--cep-link-color) !important;
+}
+
+@media (max-width: 1080px) {
+    #quad-cep-root .cep-pro-workspace {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #quad-cep-root .cep-pro-visualizer-col {
+        position: static;
+    }
+}
+
+/* ==========================================================================
+   15.2 Live Database Tag Autocomplete Combobox Popover
+   ========================================================================== */
+
+#quad-cep-root .cep-tag-ac-dropdown {
+    position: fixed;
+    z-index: 14000;
+    max-height: 225px;
+    max-width: 320px;
+    overflow-y: auto;
+    background: var(--k8s-modal-bg, #182234);
+    border: 1px solid var(--cep-link-color, #2563eb);
+    border-radius: 5px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+    color: var(--k8s-text);
+    font-size: 12px;
+}
+
+html[theme="blue-theme"] #quad-cep-root .cep-tag-ac-dropdown,
+html[theme="hc-light"] #quad-cep-root .cep-tag-ac-dropdown,
+body.theme-blue #quad-cep-root .cep-tag-ac-dropdown,
+body.theme-hc-light #quad-cep-root .cep-tag-ac-dropdown,
+body.preset-softazure #quad-cep-root .cep-tag-ac-dropdown,
+body.preset-silvergray #quad-cep-root .cep-tag-ac-dropdown {
+    background: #ffffff;
+    border-color: #94a3b8;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16);
+    color: #1e293b;
+}
+
+#quad-cep-root .cep-tag-ac-header {
+    padding: 5px 10px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--k8s-text-muted);
+    background: var(--k8s-surface-subtle);
+    border-bottom: 1px solid var(--k8s-item-border);
+    position: sticky;
+    top: 0;
+}
+
+#quad-cep-root .cep-tag-ac-item {
+    padding: 6px 10px;
+    cursor: pointer;
+    font-family: monospace;
+    font-size: 11.5px;
+    color: var(--k8s-text);
+    border-bottom: 1px solid var(--k8s-surface-subtle);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#quad-cep-root .cep-tag-ac-item:hover,
+#quad-cep-root .cep-tag-ac-item.is-active {
+    background: #1e87e7;
+    color: #ffffff !important;
+}
+
+/* ==========================================================================
+   15.3 Unified DB-Driven Graphical RuleFlowVisualizer (Section 5)
+   ========================================================================== */
+
+#quad-cep-root .cep-visualizer-card {
+    background: var(--k8s-card-bg);
+    border: 1px solid var(--k8s-card-border);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+#quad-cep-root .cep-visualizer-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 12px;
+    background: var(--k8s-surface-subtle);
+    border-bottom: 1px solid var(--k8s-card-border);
+    font-size: 11.5px;
+}
+
+#quad-cep-root .cep-visualizer-card-title {
+    letter-spacing: 0.04em;
+    color: var(--k8s-text-primary);
+}
+
+#quad-cep-root .cep-inspector-flow-summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+#quad-cep-root .cep-flow-visualizer-root {
+    padding: 12px;
+    max-height: none;
+    overflow: visible;
+}
+
+#quad-cep-root #cep-inspector-flow-visualizer.cep-flow-visualizer-root {
+    padding: 4px 0;
+}
+
+#quad-cep-root .cep-flow-diagram {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+}
+
+#quad-cep-root .cep-flow-connector {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 22px;
+    color: #3b82f6;
+}
+
+#quad-cep-root .cep-flow-connector.has-cascade-hint {
+    color: #f59e0b;
+}
+
+#quad-cep-root .cep-flow-inline-arrow {
+    color: var(--k8s-text-muted);
+    flex-shrink: 0;
+}
+
+#quad-cep-root .cep-flow-node {
+    background: var(--k8s-item-bg);
+    border: 1px solid var(--k8s-card-border);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+#quad-cep-root .cep-flow-node-hdr {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    padding: 7px 10px;
+    background: var(--k8s-surface-subtle);
+    border-bottom: 1px solid var(--k8s-item-border);
+    font-size: 11px;
+    color: var(--k8s-text-primary);
+}
+
+#quad-cep-root .cep-flow-step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #2563eb;
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+#quad-cep-root .cep-flow-node-body {
+    padding: 9px 10px;
+    font-size: 11.5px;
+}
+
+#quad-cep-root .cep-flow-entry-conds,
+#quad-cep-root .cep-flow-op-conds {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+}
+
+#quad-cep-root .cep-flow-cond-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background-color: var(--k8s-pill-bg);
+    border: 1px solid var(--k8s-pill-border);
+    color: var(--k8s-pill-text);
+    font-family: monospace;
+    font-size: 11px;
+    line-height: 1.3;
+}
+
+#quad-cep-root .cep-flow-cond-pill.is-incomplete {
+    border-color: #ef4444;
+    color: #f87171;
+    background-color: rgba(239, 68, 68, 0.12);
+    font-style: italic;
+}
+
+html[theme="blue-theme"] #quad-cep-root .cep-flow-cond-pill.is-incomplete,
+html[theme="hc-light"] #quad-cep-root .cep-flow-cond-pill.is-incomplete,
+body.theme-blue #quad-cep-root .cep-flow-cond-pill.is-incomplete,
+body.theme-hc-light #quad-cep-root .cep-flow-cond-pill.is-incomplete,
+body.preset-softazure #quad-cep-root .cep-flow-cond-pill.is-incomplete,
+body.preset-silvergray #quad-cep-root .cep-flow-cond-pill.is-incomplete {
+    color: #dc2626;
+    background-color: rgba(220, 38, 38, 0.08);
+}
+
+#quad-cep-root .cep-flow-cond-all {
+    font-size: 11px;
+    font-style: italic;
+    color: var(--k8s-text-muted);
+}
+
+#quad-cep-root .cep-flow-join-op {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--cep-link-color);
+    padding: 0 2px;
+}
+
+#quad-cep-root .cep-flow-entry-footer {
+    margin-top: 7px;
+    padding-top: 6px;
+    border-top: 1px dashed var(--k8s-item-border);
+    display: flex;
+    align-items: center;
+}
+
+#quad-cep-root .cep-flow-stop-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+#quad-cep-root .cep-flow-stop-pill.is-stop {
+    background-color: #dc2626;
+    border: 1px solid #fb5b5b;
+    color: #ffffff;
+}
+
+#quad-cep-root .cep-flow-stop-pill.is-continue {
+    background-color: #2563eb;
+    border: 1px solid #60a5fa;
+    color: #ffffff;
+}
+
+/* Blue Bordered Window Container (Section 5.3) */
+#quad-cep-root .cep-flow-window-box {
+    border: 2px solid #2563eb;
+    border-radius: 7px;
+    background: rgba(37, 99, 235, 0.05);
+    overflow: hidden;
+}
+
+html[theme="blue-theme"] #quad-cep-root .cep-flow-window-box,
+html[theme="hc-light"] #quad-cep-root .cep-flow-window-box,
+body.theme-blue #quad-cep-root .cep-flow-window-box,
+body.theme-hc-light #quad-cep-root .cep-flow-window-box,
+body.preset-softazure #quad-cep-root .cep-flow-window-box,
+body.preset-silvergray #quad-cep-root .cep-flow-window-box {
+    background: #f8fbff;
+    border-color: #2563eb;
+}
+
+#quad-cep-root .cep-flow-window-hdr {
+    padding: 8px 10px;
+    background: rgba(37, 99, 235, 0.14);
+    border-bottom: 1px solid rgba(37, 99, 235, 0.35);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+html[theme="blue-theme"] #quad-cep-root .cep-flow-window-hdr,
+html[theme="hc-light"] #quad-cep-root .cep-flow-window-hdr,
+body.theme-blue #quad-cep-root .cep-flow-window-hdr,
+body.theme-hc-light #quad-cep-root .cep-flow-window-hdr,
+body.preset-softazure #quad-cep-root .cep-flow-window-hdr,
+body.preset-silvergray #quad-cep-root .cep-flow-window-hdr {
+    background: #dbeafe;
+    border-bottom-color: #93c5fd;
+}
+
+#quad-cep-root .cep-flow-window-title {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    color: var(--k8s-text-primary);
+}
+
+#quad-cep-root .cep-flow-window-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+#quad-cep-root .cep-flow-meta-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 1px 6px;
+    border-radius: 3px;
+    background-color: var(--k8s-pill-bg);
+    border: 1px solid var(--k8s-pill-border);
+    font-size: 10.5px;
+    color: var(--k8s-pill-text);
+}
+
+html[theme="blue-theme"] #quad-cep-root .cep-flow-window-hdr .cep-flow-meta-chip,
+html[theme="hc-light"] #quad-cep-root .cep-flow-window-hdr .cep-flow-meta-chip,
+body.theme-blue #quad-cep-root .cep-flow-window-hdr .cep-flow-meta-chip,
+body.theme-hc-light #quad-cep-root .cep-flow-window-hdr .cep-flow-meta-chip,
+body.preset-softazure #quad-cep-root .cep-flow-window-hdr .cep-flow-meta-chip,
+body.preset-silvergray #quad-cep-root .cep-flow-window-hdr .cep-flow-meta-chip {
+    background-color: #ffffff;
+    border-color: #93c5fd;
+    color: #1e293b;
+}
+
+#quad-cep-root .cep-flow-window-body {
+    padding: 9px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#quad-cep-root .cep-flow-engine-lanes {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 7px 8px;
+    border-radius: 5px;
+    background: var(--k8s-card-bg);
+    border: 1px solid var(--k8s-card-border);
+}
+
+#quad-cep-root .cep-flow-lane {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+}
+
+#quad-cep-root .cep-flow-rank-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 6px;
+    border-radius: 3px;
+    font-size: 10px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+#quad-cep-root .cep-flow-rank-badge.is-cause {
+    background: #dc2626;
+}
+
+#quad-cep-root .cep-flow-rank-badge.is-symptom {
+    background: #d97706;
+}
+
+#quad-cep-root .cep-flow-capacity-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 7px 8px;
+    border-radius: 5px;
+    background: var(--k8s-card-bg);
+    border: 1px solid var(--k8s-card-border);
+}
+
+#quad-cep-root .cep-flow-slots-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+}
+
+#quad-cep-root .cep-flow-slot-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 7px;
+    border-radius: 3px;
+    background-color: #059669;
+    border: 1px solid #5ccfab;
+    color: #ffffff;
+    font-size: 10.5px;
+    font-weight: 600;
+}
+
+#quad-cep-root .cep-flow-overflow-callout {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    color: #ef4444;
+}
+
+html[theme="blue-theme"] #quad-cep-root .cep-flow-overflow-callout,
+body.theme-blue #quad-cep-root .cep-flow-overflow-callout {
+    color: #dc2626;
+}
+
+#quad-cep-root .cep-flow-overflow-pill {
+    padding: 2px 7px;
+    border-radius: 3px;
+    background: #dc2626;
+    color: #ffffff;
+    font-size: 10.5px;
+    font-weight: 600;
+}
+
+#quad-cep-root .cep-flow-overflow-target {
+    font-weight: 600;
+}
+
+#quad-cep-root .cep-flow-script-chip {
+    padding: 5px 8px;
+    border-radius: 4px;
+    background: var(--k8s-card-bg);
+    border: 1px solid var(--k8s-card-border);
+    font-size: 11px;
+    overflow-x: auto;
+}
+
+#quad-cep-root .cep-flow-subhdr {
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--k8s-text-muted);
+}
+
+#quad-cep-root .cep-flow-ops-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+#quad-cep-root .cep-flow-op-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 8px;
+    border-radius: 5px;
+    background: var(--k8s-card-bg);
+    border: 1px solid var(--k8s-card-border);
+    font-size: 11px;
+}
+
+#quad-cep-root .cep-flow-op-line.has-cascade {
+    border-color: #f59e0b;
+}
+
+#quad-cep-root .cep-flow-op-idx {
+    padding: 1px 5px;
+    border-radius: 3px;
+    background: #4b5563;
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+#quad-cep-root .cep-flow-hook-chip.is-pattern {
+    padding: 1px 6px;
+    border-radius: 3px;
+    background: #7c3aed;
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+#quad-cep-root .cep-flow-if-kw {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--k8s-text-muted);
+}
+
+/* Standardized Zabbix Color Semantics for Action Badges (Section 5.3) */
+#quad-cep-root .cep-flow-action-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 10.5px;
+    font-weight: 600;
+    line-height: 1.35;
+    color: #ffffff !important;
+}
+
+/* Red / Orange Badge: Problem remains open & visible */
+#quad-cep-root .cep-flow-act-open {
+    background: #d97706;
+    border: 1px solid #f59e0b;
+}
+
+/* Grey Badge with Eye-Slash: Problem hidden (Suppress) */
+#quad-cep-root .cep-flow-act-suppress {
+    background: #4b5563;
+    border: 1px solid #9ca3af;
+}
+
+/* Green Badge: Problem resolved (Close) */
+#quad-cep-root .cep-flow-act-close {
+    background: #059669;
+    border: 1px solid #34d399;
+}
+
+/* Grey Dropped Badge: Event discarded before save */
+#quad-cep-root .cep-flow-act-discard {
+    background: #6b7280;
+    border: 1px solid #9ca3af;
+}
+
+/* Orange Cascade Badge: Close (window) */
+#quad-cep-root .cep-flow-act-cascade {
+    background: #ea580c;
+    border: 1px solid #fb923c;
+}
+
+#quad-cep-root .cep-flow-scope-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 6px;
+    border-radius: 3px;
+    background-color: #6b7280;
+    border: 1px solid #9ca3af;
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+/* Solid Amber Cascade Connector Badge (Section 5.2 & 5.3) */
+#quad-cep-root .cep-flow-cascade-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background-color: #d97706;
+    border: 1px solid #f59e0b;
+    color: #ffffff;
+    font-size: 10.5px;
+    font-weight: 700;
+}
+
+#quad-cep-root .cep-flow-terminal-saved,
+#quad-cep-root .cep-flow-dropped-terminal {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 9px 12px;
+    border-radius: 6px;
+    background: var(--k8s-item-bg);
+    border: 1px solid var(--k8s-card-border);
+}
+
+#quad-cep-root .cep-flow-terminal-hint,
+#quad-cep-root .cep-flow-empty-note {
+    font-size: 11px;
+    font-style: italic;
+    color: var(--k8s-text-muted);
+}
+
+/* Block 4 Exit, Recovery & Closure Branches */
+#quad-cep-root .cep-flow-branches-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#quad-cep-root .cep-flow-branch {
+    background: var(--k8s-item-bg);
+    border: 1px solid var(--k8s-card-border);
+    border-radius: 6px;
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+#quad-cep-root .cep-flow-branch.is-cascade-target {
+    border: 1.5px dashed #f59e0b;
+}
+
+#quad-cep-root .cep-flow-branch.is-capacity-target {
+    border-left: 3px solid #dc2626;
+}
+
+#quad-cep-root .cep-flow-branch-hdr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    color: var(--k8s-text-primary);
+}
+
+#quad-cep-root .cep-flow-branch-tag {
+    padding: 1px 6px;
+    border-radius: 3px;
+    font-size: 10px;
+    font-weight: 700;
+    color: #ffffff;
+    background: #4b5563;
+}
+
+#quad-cep-root .cep-flow-branch-tag.is-recovery {
+    background: #059669;
+}
+
+#quad-cep-root .cep-flow-branch-tag.is-evicted {
+    background: #2563eb;
+}
+
+#quad-cep-root .cep-flow-branch-tag.is-winclosed {
+    background: #d97706;
+}
+
+/* ==========================================================================
+   15.4 Structured Logical Condition Cards & Dynamic AND/OR Dividers (Sec 4.3)
+   ========================================================================== */
+
+#quad-cep-root .cep-logic-card {
+    background: var(--k8s-card-bg);
+    border: 1px solid var(--k8s-card-border);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+#quad-cep-root .cep-op-logic-card {
+    background: var(--k8s-surface-subtle);
+    border: 1px solid var(--k8s-item-border);
+    border-radius: 5px;
+    min-width: 0;
+}
+
+#quad-cep-root .cep-op-logic-card.is-unfiltered-warn {
+    border-color: #f59e0b;
+    background: rgba(245, 158, 11, 0.07);
+}
+
+html[theme="blue-theme"] #quad-cep-root .cep-op-logic-card.is-unfiltered-warn,
+html[theme="hc-light"] #quad-cep-root .cep-op-logic-card.is-unfiltered-warn,
+body.theme-blue #quad-cep-root .cep-op-logic-card.is-unfiltered-warn,
+body.theme-hc-light #quad-cep-root .cep-op-logic-card.is-unfiltered-warn,
+body.preset-softazure #quad-cep-root .cep-op-logic-card.is-unfiltered-warn,
+body.preset-silvergray #quad-cep-root .cep-op-logic-card.is-unfiltered-warn {
+    background: #fffbeb;
+    border-color: #d97706;
+}
+
+#quad-cep-root .cep-logic-hdr {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 7px 10px;
+    background: var(--k8s-surface-subtle);
+    border-bottom: 1px solid var(--k8s-item-border);
+}
+
+#quad-cep-root .cep-op-logic-card .cep-logic-hdr {
+    padding: 5px 8px;
+    background: var(--k8s-item-bg);
+}
+
+#quad-cep-root .cep-op-logic-card.is-empty .cep-logic-hdr {
+    border-bottom: none;
+}
+
+#quad-cep-root .cep-logic-hdr-left {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+#quad-cep-root .cep-logic-title {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: none !important;
+    letter-spacing: normal;
+    color: var(--k8s-text-primary);
+}
+
+#quad-cep-root .cep-logic-match-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--k8s-text-muted);
+    margin: 0;
+}
+
+#quad-cep-root select.cep-logic-eval-select {
+    height: 24px !important;
+    min-height: 24px !important;
+    padding: 2px 24px 2px 8px !important;
+    font-size: 11px !important;
+    width: auto !important;
+}
+
+#quad-cep-root .cep-logic-rows {
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+#quad-cep-root .cep-op-logic-card .cep-logic-rows {
+    padding: 6px 8px;
+}
+
+#quad-cep-root .cep-logic-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    background: var(--k8s-item-bg);
+    border: 1px solid var(--k8s-item-border);
+    border-radius: 4px;
+}
+
+#quad-cep-root .cep-op-logic-card .cep-logic-row {
+    padding: 5px 7px;
+    background: var(--k8s-card-bg);
+}
+
+#quad-cep-root .cep-logic-letter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 20px;
+    padding: 0 5px;
+    border-radius: 3px;
+    background-color: #2563eb;
+    border: 1px solid #60a5fa;
+    color: #ffffff;
+    font-family: monospace;
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+#quad-cep-root .cep-logic-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    flex: 1;
+    min-width: 0;
+}
+
+#quad-cep-root .cep-logic-controls select.quad-select,
+#quad-cep-root .cep-logic-controls input.quad-input {
+    height: 26px !important;
+    min-height: 26px !important;
+    font-size: 11.5px !important;
+}
+
+#quad-cep-root .cep-wizard-inputs-col .cep-logic-controls {
+    flex-wrap: nowrap;
+    gap: 5px;
+}
+
+#quad-cep-root .cep-wizard-inputs-col .cep-logic-controls .js-cond-type {
+    flex: 0 0 auto;
+    width: auto !important;
+    max-width: 118px;
+}
+
+#quad-cep-root .cep-wizard-inputs-col .cep-logic-controls .js-cond-op {
+    flex: 0 0 auto;
+    width: auto !important;
+    max-width: 112px;
+}
+
+#quad-cep-root .cep-wizard-inputs-col .cep-logic-controls .js-cond-tag,
+#quad-cep-root .cep-wizard-inputs-col .cep-logic-controls .js-cond-val,
+#quad-cep-root .cep-wizard-inputs-col .cep-logic-controls input.quad-input {
+    flex: 1 1 78px;
+    min-width: 68px;
+    width: auto !important;
+}
+
+@media (max-width: 760px) {
+    #quad-cep-root .cep-wizard-inputs-col .cep-logic-controls {
+        flex-wrap: wrap;
+    }
+}
+
+#quad-cep-root .cep-logic-empty {
+    font-size: 11.5px;
+    font-style: italic;
+    color: var(--k8s-text-muted);
+    padding: 3px 2px;
+}
+
+#quad-cep-root .cep-logic-empty.is-warn {
+    font-style: normal;
+    font-weight: 700;
+    color: #f59e0b;
+}
+
+html[theme="blue-theme"] #quad-cep-root .cep-logic-empty.is-warn,
+html[theme="hc-light"] #quad-cep-root .cep-logic-empty.is-warn,
+body.theme-blue #quad-cep-root .cep-logic-empty.is-warn,
+body.theme-hc-light #quad-cep-root .cep-logic-empty.is-warn,
+body.preset-softazure #quad-cep-root .cep-logic-empty.is-warn,
+body.preset-silvergray #quad-cep-root .cep-logic-empty.is-warn {
+    color: #b45309;
+}
+
+/* Explicit Logical AND / OR Connector Pill Between Condition Rows */
+#quad-cep-root .cep-logic-divider {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 12px;
+}
+
+#quad-cep-root .cep-logic-divider-stem,
+#quad-cep-root .cep-logic-divider-line {
+    flex: 1;
+    height: 1px;
+    background: var(--k8s-item-border);
+}
+
+#quad-cep-root .cep-logic-divider-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1px 9px;
+    border-radius: 10px;
+    font-family: monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    line-height: 1.4;
+    color: #ffffff;
+}
+
+#quad-cep-root .cep-logic-divider-pill.is-and {
+    background-color: #2563eb;
+    border: 1px solid #60a5fa;
+    color: #ffffff;
+}
+
+#quad-cep-root .cep-logic-divider-pill.is-or {
+    background-color: #d97706;
+    border: 1px solid #f59e0b;
+    color: #ffffff;
+}
+
+/* ==========================================================================
+   15.5 Pro Operation Cards, Stage-Prefixed Badges & JS Preset Bar (Sec 3 & 4)
+   ========================================================================== */
+
+#quad-cep-root .cep-pro-op-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 9px 10px;
+    background: var(--k8s-card-bg);
+    border: 1px solid var(--k8s-card-border);
+    border-radius: 5px;
+}
+
+#quad-cep-root .cep-pro-op-main-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+    font-size: 11.5px;
+}
+
+#quad-cep-root input.quad-input.cep-op-param-input {
+    min-width: 180px !important;
+    width: auto !important;
+    flex: 1 1 180px;
+    max-width: 280px;
+}
+
+#quad-cep-root input.quad-input.cep-cond-entity-input {
+    min-width: 210px !important;
+    width: auto !important;
+    flex: 1 1 210px;
+    max-width: 340px;
+}
+
+#quad-cep-root select.quad-select.cep-oc-state-select {
+    min-width: 165px !important;
+    width: auto !important;
+    max-width: none !important;
+}
+
+#quad-cep-root .cep-pro-op-actions {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+#quad-cep-root .js-pro-op-up[disabled],
+#quad-cep-root .js-pro-op-down[disabled] {
+    opacity: 0.35 !important;
+    cursor: not-allowed !important;
+}
+
+#quad-cep-root .cep-pro-op-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 8px;
+    padding-top: 6px;
+    border-top: 1px dashed var(--k8s-item-border);
+}
+
+#quad-cep-root .cep-stage-op-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-family: monospace;
+    font-size: 11px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: #ffffff;
+    background: #2563eb;
+    flex-shrink: 0;
+}
+
+#quad-cep-root .cep-stage-op-badge.is-stage-1 {
+    background: #2563eb;
+}
+
+#quad-cep-root .cep-stage-op-badge.is-stage-2 {
+    background: #059669;
+}
+
+#quad-cep-root .cep-stage-op-badge.is-stage-3 {
+    background: #d97706;
+}
+
+#quad-cep-root .cep-op-apply-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+#quad-cep-root .cep-scope-lock-badge {
+    display: inline-block;
+    line-height: 1.4;
+    vertical-align: middle;
+    white-space: nowrap;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background-color: #6b7280;
+    border: 1px solid #9ca3af;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+#quad-cep-root .cep-scope-lock-badge strong {
+    color: #ffffff;
+}
+
+#quad-cep-root .cep-scope-lock-badge.is-window-wide {
+    background-color: #2563eb;
+    border-color: #60a5fa;
+    color: #ffffff;
+}
+
+#quad-cep-root .cep-js-script-hdr {
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+#quad-cep-root .cep-js-preset-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+#quad-cep-root select.cep-js-preset-select {
+    min-width: 245px;
+    height: 26px !important;
+    min-height: 26px !important;
+    font-size: 11.5px !important;
+}
+
+#quad-cep-root .cep-js-preset-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 12px;
+    margin-bottom: 8px;
+    border-radius: 5px;
+    background: var(--k8s-surface-subtle);
+    border: 1px solid var(--cep-link-color, #2563eb);
+}
+
+#quad-cep-root .cep-js-preset-fields {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+#quad-cep-root .cep-js-preset-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+#quad-cep-root .cep-reset-win-check {
+    padding: 3px 9px;
+    border-radius: 4px;
+    background-color: var(--k8s-pill-bg);
+    border: 1px solid #d97706;
+    color: var(--k8s-pill-text);
+    font-size: 11.5px;
+    font-weight: 600;
+    margin-right: 6px;
+}
+
+html[theme="blue-theme"] #quad-cep-root .cep-reset-win-check,
+html[theme="hc-light"] #quad-cep-root .cep-reset-win-check,
+body.theme-blue #quad-cep-root .cep-reset-win-check,
+body.theme-hc-light #quad-cep-root .cep-reset-win-check,
+body.preset-softazure #quad-cep-root .cep-reset-win-check,
+body.preset-silvergray #quad-cep-root .cep-reset-win-check {
+    background-color: #fffbeb;
+    border-color: #d97706;
+    color: #92400e;
+}
+
+/* ==========================================================================
+   15.6 Visualizer Forked Exit Topology & Unfiltered Scope Pill (Sec 5.3-5.4)
+   ========================================================================== */
+
+#quad-cep-root .cep-flow-hook-chip.is-entry {
+    padding: 1px 6px;
+    border-radius: 3px;
+    background: #2563eb;
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+#quad-cep-root .cep-flow-unfiltered-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: #ea580c;
+    border: 1px solid #fb923c;
+    color: #ffffff !important;
+    font-family: monospace;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+html[theme="blue-theme"] #quad-cep-root .cep-flow-unfiltered-pill,
+html[theme="hc-light"] #quad-cep-root .cep-flow-unfiltered-pill,
+body.theme-blue #quad-cep-root .cep-flow-unfiltered-pill,
+body.theme-hc-light #quad-cep-root .cep-flow-unfiltered-pill,
+body.preset-softazure #quad-cep-root .cep-flow-unfiltered-pill,
+body.preset-silvergray #quad-cep-root .cep-flow-unfiltered-pill {
+    background: #ea580c;
+    border-color: #c2410c;
+    color: #ffffff !important;
+}
+
+#quad-cep-root .cep-flow-fork-section {
+    border: 1px solid var(--k8s-card-border);
+    border-radius: 6px;
+    background: var(--k8s-surface-subtle);
+    padding: 8px 10px;
+}
+
+#quad-cep-root .cep-flow-fork-header {
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--k8s-text-primary);
+    margin-bottom: 8px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid var(--k8s-item-border);
+}
+
+#quad-cep-root .cep-flow-fork-tree {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#quad-cep-root .cep-flow-fork-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+}
+
+#quad-cep-root .cep-flow-fork-glyph {
+    font-family: monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: #3b82f6;
+    padding-top: 7px;
+    flex-shrink: 0;
+    user-select: none;
+}
+
+#quad-cep-root .cep-flow-fork-item > .cep-flow-branch {
+    flex: 1;
+    min-width: 0;
+}
+
+/* ==========================================================================
+   15.7 Contextual Time Window Mode Help & 5-Mode Comparison Guide
+   ========================================================================== */
+
+#quad-cep-root .cep-pro-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+#quad-cep-root .cep-visualizer-hdr-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* ==========================================================================
+   16. Embedded in Dashboard URL Widget / Iframe Support (Zabbix 7.0 & 8.0)
+   ========================================================================== */
+
+body.is-in-iframe .sidebar,
+body.is-in-iframe > header,
+body.is-in-iframe footer,
+body.is-in-iframe #sidebar-button-toggle {
+    display: none !important;
+}
+
+body.is-in-iframe .wrapper {
+    padding: 0 !important;
+    margin: 0 !important;
+    min-height: 100vh !important;
+}
+
+body.is-in-iframe main {
+    margin-left: 0 !important;
+    padding: 8px !important;
+}
+
+body.is-in-iframe .k8s-container {
+    padding: 0 !important;
+}
+
+/* ==========================================================================
+   17. Custom Expression Formulas, Editable Formula IDs & Truncation Notices
+   ========================================================================== */
+
+#quad-cep-root .cep-formula-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 10px;
+    border-top: 1px solid var(--k8s-item-border);
+    background: var(--k8s-card-bg);
+}
+
+#quad-cep-root .cep-op-logic-card .cep-formula-bar {
+    padding: 6px 8px;
+}
+
+#quad-cep-root .cep-formula-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--k8s-text-muted);
+    margin: 0;
+}
+
+#quad-cep-root input.cep-formula-input {
+    flex: 1 1 220px;
+    min-width: 180px;
+    height: 26px !important;
+    min-height: 26px !important;
+    font-family: monospace;
+    font-size: 12px !important;
+}
+
+#quad-cep-root .cep-formula-hint {
+    font-size: 11px;
+    color: var(--k8s-text-muted);
+}
+
+#quad-cep-root input.cep-logic-letter-input {
+    width: 34px;
+    min-width: 30px;
+    height: 22px !important;
+    min-height: 22px !important;
+    padding: 0 4px !important;
+    text-align: center;
+    font-family: monospace;
+    font-size: 11px !important;
+    font-weight: 700;
+    text-transform: uppercase;
+    border-radius: 3px;
+    background-color: #2563eb !important;
+    border: 1px solid #60a5fa !important;
+    color: #ffffff !important;
+    flex-shrink: 0;
+}
+
+#quad-cep-root .cep-truncation-notice {
+    margin-top: 8px;
+    padding: 8px 12px;
+    border-radius: 4px;
+    border: 1px solid var(--k8s-item-border);
+    background: var(--k8s-card-bg);
+    color: var(--k8s-text);
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Inline Field Validation & Footer Error Summary */
+#quad-cep-root input.quad-input.is-invalid,
+#quad-cep-root select.quad-select.is-invalid,
+#quad-cep-root textarea.quad-input.is-invalid,
+html[theme] #quad-cep-root input.quad-input.is-invalid,
+html[theme] #quad-cep-root select.quad-select.is-invalid,
+html[theme] #quad-cep-root textarea.quad-input.is-invalid,
+body[class] #quad-cep-root input.quad-input.is-invalid,
+body[class] #quad-cep-root select.quad-select.is-invalid,
+body[class] #quad-cep-root textarea.quad-input.is-invalid,
+#quad-cep-root input.quad-input.is-invalid:focus,
+#quad-cep-root select.quad-select.is-invalid:focus,
+#quad-cep-root textarea.quad-input.is-invalid:focus {
+    border-color: #ef4444 !important;
+    box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.22) !important;
+}
+
+#quad-cep-root .cep-validation-summary-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+#quad-cep-root .cep-footer-validation-msg.is-error {
+    font-size: 12px;
+    font-weight: 500;
+    color: #f87171;
+}
+
+html[theme="blue-theme"] #quad-cep-root .cep-footer-validation-msg.is-error,
+html[theme="hc-light"] #quad-cep-root .cep-footer-validation-msg.is-error,
+body.theme-blue #quad-cep-root .cep-footer-validation-msg.is-error,
+body.theme-hc-light #quad-cep-root .cep-footer-validation-msg.is-error,
+body.preset-softazure #quad-cep-root .cep-footer-validation-msg.is-error,
+body.preset-silvergray #quad-cep-root .cep-footer-validation-msg.is-error {
+    color: #dc2626;
+}
+
+/* ==========================================================================
+   Full-Page View Switcher, Breadcrumb, Bulk Actions, Active Windows & Flowchart
+   ========================================================================== */
+
+#quad-cep-root {
+    --cep-fc-muted: var(--k8s-text-muted, #9ca3af);
+    --cep-fc-primary: #3b82f6;
+    --cep-fc-primary-fill: rgba(59, 130, 246, 0.13);
+    --cep-fc-stage-fill: rgba(59, 130, 246, 0.05);
+    --cep-fc-stage-stroke: rgba(59, 130, 246, 0.55);
+    --cep-fc-success: #10b981;
+    --cep-fc-success-fill: rgba(16, 185, 129, 0.12);
+    --cep-fc-warn: #eab308;
+    --cep-fc-warn-fill: rgba(234, 179, 8, 0.14);
+    --cep-fc-danger: #ef4444;
+    --cep-fc-danger-fill: rgba(239, 68, 68, 0.12);
+    --cep-fc-stage1-bg: rgba(59, 130, 246, 0.06);
+    --cep-fc-stage2-bg: rgba(59, 130, 246, 0.05);
+    --cep-fc-edge-lbl-bg: var(--k8s-card-bg, #1f242c);
+    --cep-fc-edge-chip-bg: var(--k8s-card-bg, #1f242c);
+    --cep-fc-edge-chip-stroke: var(--k8s-card-border, rgba(255, 255, 255, 0.22));
+    --cep-tl-grid-stroke: rgba(148, 163, 184, 0.16);
+    --cep-tl-elapsed-fill: rgba(59, 130, 246, 0.28);
+    --cep-tl-elapsed-stroke: #3b82f6;
+    --cep-tl-suppressed-fill: rgba(245, 158, 11, 0.24);
+    --cep-tl-suppressed-stroke: #f59e0b;
+    --cep-tl-recovered-fill: rgba(16, 185, 129, 0.28);
+    --cep-tl-recovered-stroke: #10b981;
+    --cep-tl-est-fill: rgba(148, 163, 184, 0.16);
+    --cep-tl-est-stroke: rgba(148, 163, 184, 0.55);
+    --cep-tl-est-rec-fill: rgba(16, 185, 129, 0.12);
+    --cep-tl-est-rec-stroke: rgba(16, 185, 129, 0.55);
+}
+
+html[theme="blue-theme"] #quad-cep-root,
+html[theme="hc-light"] #quad-cep-root,
+body.theme-blue #quad-cep-root,
+body.theme-hc-light #quad-cep-root,
+body.preset-softazure #quad-cep-root,
+body.preset-silvergray #quad-cep-root {
+    --cep-fc-muted: var(--k8s-text-muted, #64748b);
+    --cep-fc-primary: #1e87e7;
+    --cep-fc-primary-fill: rgba(30, 135, 231, 0.09);
+    --cep-fc-stage-fill: rgba(30, 135, 231, 0.04);
+    --cep-fc-stage-stroke: rgba(30, 135, 231, 0.48);
+    --cep-fc-success: #059669;
+    --cep-fc-success-fill: rgba(5, 150, 105, 0.09);
+    --cep-fc-warn: #d97706;
+    --cep-fc-warn-fill: rgba(217, 119, 6, 0.10);
+    --cep-fc-danger: #dc2626;
+    --cep-fc-danger-fill: rgba(220, 38, 38, 0.09);
+    --cep-fc-stage1-bg: rgba(30, 135, 231, 0.04);
+    --cep-fc-stage2-bg: rgba(30, 135, 231, 0.04);
+    --cep-fc-edge-lbl-bg: var(--k8s-card-bg, #ffffff);
+    --cep-fc-edge-chip-bg: #ffffff;
+    --cep-fc-edge-chip-stroke: #cbd5e1;
+    --cep-tl-grid-stroke: rgba(100, 116, 139, 0.18);
+    --cep-tl-elapsed-fill: rgba(37, 99, 235, 0.22);
+    --cep-tl-elapsed-stroke: #2563eb;
+    --cep-tl-suppressed-fill: rgba(217, 119, 6, 0.20);
+    --cep-tl-suppressed-stroke: #d97706;
+    --cep-tl-recovered-fill: rgba(5, 150, 105, 0.22);
+    --cep-tl-recovered-stroke: #059669;
+    --cep-tl-est-fill: rgba(100, 116, 139, 0.14);
+    --cep-tl-est-stroke: rgba(100, 116, 139, 0.50);
+    --cep-tl-est-rec-fill: rgba(5, 150, 105, 0.10);
+    --cep-tl-est-rec-stroke: rgba(5, 150, 105, 0.50);
+}
+
+/* Header breadcrumb & top view switcher */
+#quad-cep-root .cep-header-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+#quad-cep-root .cep-breadcrumb-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+    font-size: 12px;
+    color: var(--k8s-text-muted, #9ca3af);
+}
+
+#quad-cep-root .cep-breadcrumb-back {
+    background: transparent;
+    border: none;
+    padding: 0;
+    color: var(--cep-link-color, #60a5fa);
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+#quad-cep-root .cep-breadcrumb-back:hover {
+    text-decoration: underline;
+    color: var(--cep-link-hover-color, #93c5fd);
+}
+
+#quad-cep-root .cep-breadcrumb-sep {
+    opacity: 0.6;
+}
+
+#quad-cep-root .cep-breadcrumb-current {
+    color: var(--k8s-text-primary, #f3f4f6);
+    font-weight: 600;
+}
+
+#quad-cep-root .cep-top-view-switcher {
+    display: inline-flex;
+    align-items: center;
+    height: 26px;
+    background: var(--k8s-surface-subtle, rgba(255, 255, 255, 0.04));
+    border: 1px solid var(--k8s-card-border, rgba(255, 255, 255, 0.14));
+    border-radius: 5px;
+    padding: 2px;
+    gap: 2px;
+    box-sizing: border-box;
+}
+
+#quad-cep-root .cep-top-view-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 4px;
+    padding: 0 10px !important;
+    margin: 0 !important;
+    font-family: inherit !important;
+    font-size: 11.5px !important;
+    font-weight: 500 !important;
+    line-height: 1 !important;
+    border: none !important;
+    border-radius: 3px !important;
+    background: transparent !important;
+    color: var(--k8s-text-muted, #9ca3af) !important;
+    cursor: pointer;
+    height: 20px !important;
+    min-height: 20px !important;
+    white-space: nowrap !important;
+    box-shadow: none !important;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+#quad-cep-root .cep-top-view-btn:hover:not(.is-active) {
+    color: var(--k8s-text-primary, #f3f4f6) !important;
+    background: var(--k8s-surface-hover, rgba(255, 255, 255, 0.06)) !important;
+}
+
+#quad-cep-root .cep-top-view-btn.is-active {
+    background: #1e87e7 !important;
+    color: #ffffff !important;
+    font-weight: 600 !important;
+}
+
+#quad-cep-root .cep-kpi-card-link {
+    cursor: pointer;
+    transition: border-color 0.15s ease;
+}
+
+#quad-cep-root .cep-kpi-card-link:hover,
+#quad-cep-root .cep-kpi-card-link:focus-visible {
+    border-color: #1e87e7;
+    outline: none;
+}
+
+#quad-cep-root .cep-kpi-label-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+/* Pipeline table selection & bulk action bar */
+#quad-cep-root .cep-col-check {
+    width: 28px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+#quad-cep-root .cep-col-rule {
+    min-width: 200px;
+}
+
+#quad-cep-root .cep-mass-action-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 8px 12px;
+    margin-top: 8px;
+    background: var(--k8s-card-bg, #1f242c);
+    border: 1px solid var(--k8s-card-border, rgba(255, 255, 255, 0.12));
+    border-radius: 4px;
+}
+
+#quad-cep-root .cep-selected-count-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--k8s-text-primary, #f3f4f6);
+}
+
+#quad-cep-root .cep-mass-action-buttons {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+#quad-cep-root .cep-btn-danger {
+    background: #dc2626;
+    border: 1px solid #b91c1c;
+    color: #ffffff;
+}
+
+#quad-cep-root .cep-btn-danger:hover {
+    background: #b91c1c;
+    border-color: #991b1b;
+    color: #ffffff;
+}
+
+#quad-cep-root .btn-alt.cep-btn-danger {
+    background: transparent;
+    border-color: rgba(220, 38, 38, 0.55);
+    color: #ef4444;
+}
+
+#quad-cep-root .btn-alt.cep-btn-danger:hover {
+    background: rgba(220, 38, 38, 0.12);
+    border-color: #ef4444;
+}
+
+#quad-cep-root .cep-btn-warn {
+    border-color: rgba(217, 119, 6, 0.55);
+    color: #f59e0b;
+}
+
+#quad-cep-root .cep-btn-warn:hover {
+    background: rgba(217, 119, 6, 0.12);
+    border-color: #f59e0b;
+}
+
+html[theme="blue-theme"] #quad-cep-root .btn-alt.cep-btn-danger,
+html[theme="hc-light"] #quad-cep-root .btn-alt.cep-btn-danger,
+body.theme-blue #quad-cep-root .btn-alt.cep-btn-danger,
+body.theme-hc-light #quad-cep-root .btn-alt.cep-btn-danger,
+body.preset-softazure #quad-cep-root .btn-alt.cep-btn-danger,
+body.preset-silvergray #quad-cep-root .btn-alt.cep-btn-danger {
+    color: #dc2626;
+}
+
+html[theme="blue-theme"] #quad-cep-root .cep-btn-warn,
+html[theme="hc-light"] #quad-cep-root .cep-btn-warn,
+body.theme-blue #quad-cep-root .cep-btn-warn,
+body.theme-hc-light #quad-cep-root .cep-btn-warn,
+body.preset-softazure #quad-cep-root .cep-btn-warn,
+body.preset-silvergray #quad-cep-root .cep-btn-warn {
+    color: #b45309;
+}
+
+/* Full-page Inspector & All Active Windows View */
+#quad-cep-root .cep-top-view,
+#quad-cep-root .cep-view-inspector,
+#quad-cep-root .cep-view-windows,
+#quad-cep-root .cep-view-rules {
+    width: 100%;
+}
+
+#quad-cep-root .cep-inspector-summary-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding: 12px 16px;
+    margin-bottom: 12px;
+    background: var(--k8s-card-bg, #1f242c);
+    border: 1px solid var(--k8s-card-border, rgba(255, 255, 255, 0.12));
+    border-radius: 4px;
+}
+
+#quad-cep-root .cep-inspector-summary-left {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    flex: 1;
+}
+
+#quad-cep-root .cep-inspector-title-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+#quad-cep-root .cep-inspector-title-btn {
+    background: transparent;
+    border: none;
+    padding: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--cep-link-color, #60a5fa);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    text-align: left;
+}
+
+#quad-cep-root .cep-inspector-title-btn:hover {
+    text-decoration: underline;
+    color: var(--cep-link-hover-color, #93c5fd);
+}
+
+#quad-cep-root .cep-inspector-title-static {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--k8s-text-primary, #f3f4f6);
+}
+
+#quad-cep-root .cep-inspector-rule-meta {
+    font-size: 12px;
+    color: var(--k8s-text-muted, #9ca3af);
+}
+
+#quad-cep-root .cep-inspector-summary-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+#quad-cep-root .cep-inspector-panel-card {
+    background: var(--k8s-card-bg, #1f242c);
+    border: 1px solid var(--k8s-card-border, rgba(255, 255, 255, 0.12));
+    border-radius: 4px;
+    padding: 12px 16px;
+}
+
+#quad-cep-root .cep-inspector-view-body {
+    margin-top: 0;
+    min-height: 140px;
+}
+
+#quad-cep-root .cep-win-selector-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+}
+
+#quad-cep-root .cep-window-header-flex {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+#quad-cep-root .cep-win-submode-toggle,
+#quad-cep-root .cep-tl-range-group {
+    display: inline-flex;
+    align-items: center;
+    height: 26px;
+    background: var(--k8s-surface-subtle, rgba(255, 255, 255, 0.04));
+    border: 1px solid var(--k8s-card-border, rgba(255, 255, 255, 0.14));
+    border-radius: 5px;
+    padding: 2px;
+    gap: 2px;
+    box-sizing: border-box;
+}
+
+#quad-cep-root .cep-submode-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 4px;
+    border: none !important;
+    background: transparent !important;
+    color: var(--k8s-text-muted, #9ca3af) !important;
+    font-family: inherit !important;
+    font-size: 11.5px !important;
+    font-weight: 500 !important;
+    line-height: 1 !important;
+    padding: 0 10px !important;
+    margin: 0 !important;
+    border-radius: 3px !important;
+    cursor: pointer;
+    height: 20px !important;
+    min-height: 20px !important;
+    white-space: nowrap !important;
+    box-shadow: none !important;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+#quad-cep-root .cep-submode-btn:hover:not(.is-active) {
+    color: var(--k8s-text-primary, #f3f4f6) !important;
+    background: var(--k8s-surface-hover, rgba(255, 255, 255, 0.06)) !important;
+}
+
+#quad-cep-root .cep-submode-btn.is-active {
+    background: #1e87e7 !important;
+    color: #ffffff !important;
+    font-weight: 600 !important;
+}
+
+#quad-cep-root .cep-empty-window-box,
+#quad-cep-root .cep-history-empty-box {
+    display: block;
+    padding: 28px 16px;
+    text-align: center;
+    color: var(--k8s-text-muted, #9ca3af);
+    border: 1px dashed var(--k8s-card-border, rgba(255, 255, 255, 0.16));
+    border-radius: 4px;
+    background: var(--k8s-surface-subtle, rgba(255, 255, 255, 0.02));
+    font-size: 13px;
+}
+
+#quad-cep-root .cep-empty-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--k8s-text-primary, #f3f4f6);
+    margin-bottom: 4px;
+}
+
+#quad-cep-root .cep-empty-desc {
+    margin: 0;
+    font-size: 12px;
+    color: var(--k8s-text-muted, #9ca3af);
+}
+
+#quad-cep-root .cep-empty-window-box .btn {
+    margin-top: 10px;
+}
+
+#quad-cep-root .cep-history-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+}
+
+#quad-cep-root .cep-history-chips {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+#quad-cep-root .cep-history-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    font-size: 12px;
+    border-radius: 12px;
+    border: 1px solid var(--k8s-pill-border, var(--k8s-card-border));
+    background: var(--k8s-pill-bg, var(--k8s-surface-subtle));
+    color: var(--k8s-pill-text, var(--k8s-text));
+    cursor: pointer;
+}
+
+#quad-cep-root .cep-history-chip.is-active {
+    background: #1e87e7;
+    border-color: #1e87e7;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+#quad-cep-root .cep-history-range-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+#quad-cep-root #cep-history-range-select {
+    height: 24px !important;
+    min-height: 24px !important;
+    padding: 2px 24px 2px 8px !important;
+    width: auto !important;
+}
+
+#quad-cep-root .cep-history-showing-count,
+#quad-cep-root #cep-history-showing-count {
+    margin: 0;
+    font-size: 12px;
+    color: var(--k8s-text-muted, #9ca3af);
+}
+
+/* Active Window Interactive Timeline */
+#quad-cep-root .cep-window-timeline-wrap {
+    margin-top: 10px;
+}
+
+#quad-cep-root .cep-tl-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 8px 10px;
+    background: var(--k8s-surface-subtle, rgba(255, 255, 255, 0.03));
+    border: 1px solid var(--k8s-card-border, rgba(255, 255, 255, 0.12));
+    border-radius: 4px 4px 0 0;
+}
+
+#quad-cep-root .cep-tl-toolbar-left,
+#quad-cep-root .cep-tl-toolbar-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+#quad-cep-root .cep-tl-zoom-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+#quad-cep-root .cep-tl-zoom-group .cep-btn-xs {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: 26px !important;
+    min-height: 26px !important;
+    line-height: 1 !important;
+    padding: 0 8px !important;
+    margin: 0 !important;
+    font-family: inherit !important;
+}
+
+#quad-cep-root .cep-tl-updates-chk {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    color: var(--k8s-text, #d1d5db);
+    cursor: pointer;
+    margin: 0;
+}
+
+#quad-cep-root .cep-tl-cap-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#quad-cep-root .cep-tl-cap-track {
+    width: 90px;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--k8s-bar-track, rgba(148, 163, 184, 0.2));
+    overflow: hidden;
+}
+
+#quad-cep-root .cep-tl-cap-fill {
+    height: 100%;
+    background: #1e87e7;
+    border-radius: 3px;
+    transition: width 0.2s ease;
+}
+
+#quad-cep-root .cep-tl-cap-pill {
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+    color: var(--k8s-text-muted, #9ca3af);
+}
+
+#quad-cep-root .cep-tl-grid-wrap {
+    border: 1px solid var(--k8s-card-border, rgba(255, 255, 255, 0.12));
+    border-top: none;
+    border-radius: 0 0 4px 4px;
+    background: var(--k8s-card-bg, #1f242c);
+    overflow-x: auto;
+}
+
+#quad-cep-root .cep-tl-header-row,
+#quad-cep-root .cep-tl-lane-row {
+    display: grid;
+    grid-template-columns: 162px 268px 1fr 112px;
+    align-items: stretch;
+    border-bottom: 1px solid var(--k8s-card-header-border, var(--k8s-card-border));
+    min-width: 880px;
+}
+
+#quad-cep-root .cep-tl-header-row {
+    background: var(--k8s-surface-subtle, rgba(255, 255, 255, 0.03));
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--k8s-text-muted, #9ca3af);
+}
+
+#quad-cep-root .cep-tl-lane-row {
+    cursor: pointer;
+    transition: background 0.12s ease;
+}
+
+#quad-cep-root .cep-tl-lane-row:last-child {
+    border-bottom: none;
+}
+
+#quad-cep-root .cep-tl-lane-row:hover {
+    background: var(--k8s-surface-hover, rgba(255, 255, 255, 0.04));
+}
+
+#quad-cep-root .cep-tl-lane-row.is-selected {
+    background: rgba(30, 135, 231, 0.12);
+}
+
+#quad-cep-root .cep-tl-col-role,
+#quad-cep-root .cep-tl-col-event,
+#quad-cep-root .cep-tl-col-track,
+#quad-cep-root .cep-tl-col-left {
+    padding: 6px 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+}
+
+#quad-cep-root .cep-tl-col-role {
+    align-items: flex-start;
+    gap: 3px;
+    border-right: 1px solid var(--k8s-card-header-border, var(--k8s-card-border));
+}
+
+#quad-cep-root .cep-tl-col-event {
+    border-right: 1px solid var(--k8s-card-header-border, var(--k8s-card-border));
+    gap: 2px;
+}
+
+#quad-cep-root .cep-tl-col-track {
+    padding: 0;
+    overflow: hidden;
+    position: relative;
+}
+
+#quad-cep-root .cep-tl-col-left {
+    align-items: flex-end;
+    text-align: right;
+    border-left: 1px solid var(--k8s-card-header-border, var(--k8s-card-border));
+    font-size: 11.5px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+#quad-cep-root .cep-tl-event-name {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--k8s-text-primary, #f3f4f6);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#quad-cep-root .cep-tl-event-name.is-parent-title,
+#quad-cep-root .cep-parent-prob-link {
+    font-weight: 600;
+}
+
+#quad-cep-root .cep-win-header-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* Compact Left Disclosure Pill ([▾ 3]) across Table, Timeline, and History Incident Cards */
+#quad-cep-root .cep-disclosure-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    height: 20px;
+    min-width: 34px;
+    padding: 0 6px;
+    border-radius: 3px;
+    border: 1px solid #b91c1c;
+    background: #dc2626;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+#quad-cep-root .cep-disclosure-btn:hover {
+    background: #b91c1c;
+}
+
+#quad-cep-root .cep-disclosure-btn[aria-expanded="false"] {
+    background: #334155;
+    border-color: #475569;
+    color: #f8fafc;
+}
+
+#quad-cep-root .cep-group-caret {
+    font-size: 10px;
+    line-height: 1;
+}
+
+/* Dedicated Non-Overlapping Flex Tree Gutter (├─ / └─) */
+#quad-cep-root .cep-win-order-slot,
+#quad-cep-root .cep-tl-role-slot {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 22px;
+}
+
+#quad-cep-root .cep-order-spacer {
+    display: inline-block;
+    width: 34px;
+    flex-shrink: 0;
+}
+
+#quad-cep-root .cep-tree-gutter {
+    position: relative;
+    display: inline-block;
+    width: 44px;
+    height: 24px;
+    flex-shrink: 0;
+}
+
+#quad-cep-root .cep-tree-line {
+    position: absolute;
+    left: 16px;
+    top: -15px;
+    bottom: -15px;
+    width: 22px;
+    border-left: 2px solid #d97706;
+}
+
+#quad-cep-root .cep-tree-line::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 20px;
+    border-top: 2px solid #d97706;
+}
+
+#quad-cep-root tr.is-group-child.is-last-child .cep-tree-line,
+#quad-cep-root .cep-tl-lane-row.is-group-child.is-last-child .cep-tree-line {
+    bottom: 50%;
+}
+
+/* Hierarchical Source -> Child Styling in Active Window Table */
+#quad-cep-root .cep-win-members-table:not(.is-flat-arrival) tr.is-group-parent > td {
+    background: rgba(220, 38, 38, 0.08);
+    border-top: 1px solid rgba(220, 38, 38, 0.28);
+}
+
+#quad-cep-root .cep-win-members-table:not(.is-flat-arrival) tr.is-group-parent > td:first-child {
+    box-shadow: inset 4px 0 0 #dc2626;
+}
+
+#quad-cep-root .cep-win-members-table:not(.is-flat-arrival) tr.is-group-child > td {
+    background: var(--k8s-surface-subtle, rgba(15, 23, 42, 0.35));
+}
+
+#quad-cep-root .cep-win-members-table:not(.is-flat-arrival) tr.is-group-child > td:first-child {
+    box-shadow: inset 4px 0 0 #d97706;
+}
+
+#quad-cep-root .cep-win-members-table:not(.is-flat-arrival) tr.is-group-child.is-last-child > td {
+    border-bottom: 2px solid var(--k8s-card-border, #334155);
+}
+
+#quad-cep-root .cep-child-host-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding-left: 6px;
+}
+
+#quad-cep-root .cep-child-arrow {
+    color: #d97706;
+    font-weight: 700;
+    font-size: 12px;
+}
+
+#quad-cep-root .cep-child-host-name {
+    font-weight: 500;
+    color: var(--k8s-text-primary, #e2e8f0);
+}
+
+#quad-cep-root .cep-win-role-cell {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+#quad-cep-root .cep-role-child-pill {
+    display: inline-block;
+    padding: 2px 6px;
+    border-radius: 3px;
+    background: #334155;
+    color: #f8fafc;
+    font-size: 10.5px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+#quad-cep-root .cep-win-members-table.is-flat-arrival .cep-disclosure-btn,
+#quad-cep-root .cep-win-members-table.is-flat-arrival .cep-tree-gutter,
+#quad-cep-root .cep-win-members-table.is-flat-arrival .cep-order-spacer,
+#quad-cep-root .cep-win-members-table.is-flat-arrival .cep-role-child-pill,
+#quad-cep-root .cep-win-members-table.is-flat-arrival .cep-child-arrow {
+    display: none;
+}
+
+#quad-cep-root .cep-win-members-table.is-flat-arrival .cep-child-host-wrap {
+    padding-left: 0;
+}
+
+/* Hierarchical Source -> Child Styling & Causal Trigger Line in Timeline */
+#quad-cep-root .cep-tl-grid-wrap.is-grouped .cep-tl-lane-row.is-group-parent {
+    background: rgba(220, 38, 38, 0.08);
+    box-shadow: inset 4px 0 0 #dc2626;
+}
+
+#quad-cep-root .cep-tl-grid-wrap.is-grouped .cep-tl-lane-row.is-group-child {
+    background: var(--k8s-surface-subtle, rgba(15, 23, 42, 0.28));
+    box-shadow: inset 4px 0 0 #d97706;
+}
+
+#quad-cep-root .cep-tl-grid-wrap.is-grouped .cep-tl-lane-row.is-selected {
+    background: rgba(30, 135, 231, 0.16);
+}
+
+#quad-cep-root .cep-tl-col-event.is-indented {
+    padding-left: 16px;
+}
+
+#quad-cep-root .cep-tl-vline-cause {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 0;
+    border-left: 1.5px dashed #ef4444;
+    z-index: 3;
+    pointer-events: none;
+}
+
+#quad-cep-root .cep-tl-vline-cause.is-origin {
+    border-left-style: solid;
+    border-left-width: 2px;
+}
+
+/* Incident Cards & Consolidated Action Trail in History Tab */
+#quad-cep-root .cep-hist-incidents-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#quad-cep-root .cep-hist-incident-card {
+    border: 1px solid var(--k8s-card-border, #334155);
+    border-radius: 5px;
+    overflow: hidden;
+    background: var(--k8s-card-bg, #1f242c);
+}
+
+#quad-cep-root .cep-hist-incident-card.is-incident {
+    border-left: 4px solid #dc2626;
+}
+
+#quad-cep-root .cep-hist-incident-hdr {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 9px 12px;
+    background: rgba(220, 38, 38, 0.08);
+    border-bottom: 1px solid var(--k8s-card-border, #334155);
+}
+
+#quad-cep-root .cep-hist-incident-card.is-standalone .cep-hist-incident-hdr {
+    background: var(--k8s-surface-subtle, #1e293b);
+}
+
+#quad-cep-root .cep-hist-incident-left,
+#quad-cep-root .cep-hist-incident-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+#quad-cep-root .cep-hist-incident-body .cep-hist-lifecycle-table {
+    margin: 0;
+    border: none;
+}
+
+#quad-cep-root .cep-hist-steps-flow {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+#quad-cep-root .cep-hist-step-unit {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+}
+
+#quad-cep-root .cep-hist-step-time {
+    font-size: 11px;
+    color: var(--k8s-text-muted, #94a3b8);
+}
+
+#quad-cep-root .cep-hist-step-arrow {
+    color: var(--k8s-text-muted, #94a3b8);
+    font-weight: 600;
+}
+
+/* Light / Soft Azure / Silver Gray / HC-Light Theme Adaptations */
+html[theme="blue-theme"] #quad-cep-root .cep-disclosure-btn[aria-expanded="false"],
+html[theme="hc-light"] #quad-cep-root .cep-disclosure-btn[aria-expanded="false"],
+body.theme-blue #quad-cep-root .cep-disclosure-btn[aria-expanded="false"],
+body.theme-hc-light #quad-cep-root .cep-disclosure-btn[aria-expanded="false"],
+body.preset-softazure #quad-cep-root .cep-disclosure-btn[aria-expanded="false"],
+body.preset-silvergray #quad-cep-root .cep-disclosure-btn[aria-expanded="false"],
+html[theme="blue-theme"] #quad-cep-root .cep-role-child-pill,
+html[theme="hc-light"] #quad-cep-root .cep-role-child-pill,
+body.theme-blue #quad-cep-root .cep-role-child-pill,
+body.theme-hc-light #quad-cep-root .cep-role-child-pill,
+body.preset-softazure #quad-cep-root .cep-role-child-pill,
+body.preset-silvergray #quad-cep-root .cep-role-child-pill {
+    background: #e2e8f0;
+    border-color: #cbd5e1;
+    color: #0f172a;
+}
+
+html[theme="blue-theme"] #quad-cep-root .cep-win-members-table:not(.is-flat-arrival) tr.is-group-child > td,
+html[theme="hc-light"] #quad-cep-root .cep-win-members-table:not(.is-flat-arrival) tr.is-group-child > td,
+body.theme-blue #quad-cep-root .cep-win-members-table:not(.is-flat-arrival) tr.is-group-child > td,
+body.theme-hc-light #quad-cep-root .cep-win-members-table:not(.is-flat-arrival) tr.is-group-child > td,
+body.preset-softazure #quad-cep-root .cep-win-members-table:not(.is-flat-arrival) tr.is-group-child > td,
+body.preset-silvergray #quad-cep-root .cep-win-members-table:not(.is-flat-arrival) tr.is-group-child > td {
+    background: #f8fafc;
+}
+
+html[theme="blue-theme"] #quad-cep-root .cep-child-host-name,
+html[theme="hc-light"] #quad-cep-root .cep-child-host-name,
+body.theme-blue #quad-cep-root .cep-child-host-name,
+body.theme-hc-light #quad-cep-root .cep-child-host-name,
+body.preset-softazure #quad-cep-root .cep-child-host-name,
+body.preset-silvergray #quad-cep-root .cep-child-host-name {
+    color: #1e293b;
+}
+
+#quad-cep-root .cep-tl-event-sub {
+    font-size: 11px;
+    color: var(--k8s-text-muted, #9ca3af);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#quad-cep-root .cep-tl-role-badge {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 3px;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: #ffffff;
+    background: #6b7280;
+}
+
+#quad-cep-root .cep-tl-role-badge.is-cause { background: #dc2626; }
+#quad-cep-root .cep-tl-role-badge.is-symptom { background: #d97706; }
+#quad-cep-root .cep-tl-role-badge.is-suppressed { background: #d97706; }
+#quad-cep-root .cep-tl-role-badge.is-cloned { background: #2563eb; }
+#quad-cep-root .cep-tl-role-badge.is-member { background: #059669; }
+
+#quad-cep-root .cep-tl-state-txt {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--k8s-text-muted, #9ca3af);
+}
+
+#quad-cep-root .cep-tl-state-txt.is-resolved { color: #10b981; }
+#quad-cep-root .cep-tl-state-txt.is-suppressed { color: #f59e0b; }
+#quad-cep-root .cep-tl-state-txt.is-problem { color: #ef4444; }
+
+html[theme="blue-theme"] #quad-cep-root .cep-tl-state-txt.is-resolved,
+html[theme="hc-light"] #quad-cep-root .cep-tl-state-txt.is-resolved,
+body.theme-blue #quad-cep-root .cep-tl-state-txt.is-resolved,
+body.theme-hc-light #quad-cep-root .cep-tl-state-txt.is-resolved,
+body.preset-softazure #quad-cep-root .cep-tl-state-txt.is-resolved,
+body.preset-silvergray #quad-cep-root .cep-tl-state-txt.is-resolved { color: #059669; }
+
+html[theme="blue-theme"] #quad-cep-root .cep-tl-state-txt.is-suppressed,
+html[theme="hc-light"] #quad-cep-root .cep-tl-state-txt.is-suppressed,
+body.theme-blue #quad-cep-root .cep-tl-state-txt.is-suppressed,
+body.theme-hc-light #quad-cep-root .cep-tl-state-txt.is-suppressed,
+body.preset-softazure #quad-cep-root .cep-tl-state-txt.is-suppressed,
+body.preset-silvergray #quad-cep-root .cep-tl-state-txt.is-suppressed { color: #d97706; }
+
+html[theme="blue-theme"] #quad-cep-root .cep-tl-state-txt.is-problem,
+html[theme="hc-light"] #quad-cep-root .cep-tl-state-txt.is-problem,
+body.theme-blue #quad-cep-root .cep-tl-state-txt.is-problem,
+body.theme-hc-light #quad-cep-root .cep-tl-state-txt.is-problem,
+body.preset-softazure #quad-cep-root .cep-tl-state-txt.is-problem,
+body.preset-silvergray #quad-cep-root .cep-tl-state-txt.is-problem { color: #dc2626; }
+
+/* Undistorted Percentage-Positioned HTML Timeline Track & Axis */
+#quad-cep-root .cep-tl-axis {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    min-height: 40px;
+}
+
+#quad-cep-root .cep-tl-marker-strip {
+    position: relative;
+    height: 20px;
+    width: 100%;
+}
+
+#quad-cep-root .cep-tl-marker-pill {
+    position: absolute;
+    top: 3px;
+    transform: translateX(-50%);
+    font-size: 9.5px;
+    font-weight: 700;
+    line-height: 1;
+    padding: 2px 6px;
+    border-radius: 3px;
+    white-space: nowrap;
+    letter-spacing: 0.02em;
+    pointer-events: auto;
+}
+
+#quad-cep-root .cep-tl-marker-pill.is-period {
+    color: #8b5cf6;
+    background: rgba(139, 92, 246, 0.14);
+}
+
+#quad-cep-root .cep-tl-marker-pill.is-now {
+    color: #1e87e7;
+    background: rgba(30, 135, 231, 0.14);
+}
+
+#quad-cep-root .cep-tl-marker-pill.is-period-now {
+    color: #6d28d9;
+    background: rgba(139, 92, 246, 0.16);
+    border: 1px solid rgba(139, 92, 246, 0.35);
+}
+
+html[theme="dark-theme"] #quad-cep-root .cep-tl-marker-pill.is-period-now,
+html[theme="hc-dark"] #quad-cep-root .cep-tl-marker-pill.is-period-now,
+body.theme-dark #quad-cep-root .cep-tl-marker-pill.is-period-now,
+body.theme-hc-dark #quad-cep-root .cep-tl-marker-pill.is-period-now,
+body[class*="preset-"]:not(.preset-softazure):not(.preset-silvergray) #quad-cep-root .cep-tl-marker-pill.is-period-now {
+    color: #c4b5fd;
+    background: rgba(139, 92, 246, 0.24);
+    border-color: rgba(167, 139, 250, 0.4);
+}
+
+#quad-cep-root .cep-tl-marker-pill.is-expiry {
+    color: #d97706;
+    background: rgba(245, 158, 11, 0.15);
+}
+
+#quad-cep-root .cep-tl-ticks-strip {
+    position: relative;
+    height: 20px;
+    width: 100%;
+    border-top: 1px solid var(--k8s-card-header-border, var(--k8s-card-border));
+}
+
+#quad-cep-root .cep-tl-tick-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--cep-tl-grid-stroke);
+}
+
+#quad-cep-root .cep-tl-tick-lbl {
+    position: absolute;
+    top: 4px;
+    transform: translateX(-50%);
+    font-size: 10px;
+    font-weight: 500;
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--k8s-text-muted, #9ca3af);
+    white-space: nowrap;
+}
+
+#quad-cep-root .cep-tl-track-inner {
+    position: relative;
+    width: 100%;
+    height: 48px;
+}
+
+#quad-cep-root .cep-tl-grid-vline {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--cep-tl-grid-stroke);
+    pointer-events: none;
+}
+
+#quad-cep-root .cep-tl-vline-period {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 0;
+    border-left: 1.5px dashed #8b5cf6;
+    z-index: 2;
+}
+
+#quad-cep-root .cep-tl-vline-snapshot {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 0;
+    border-left: 1.5px solid #1e87e7;
+    z-index: 3;
+}
+
+#quad-cep-root .cep-tl-vline-expiry,
+#quad-cep-root .cep-tl-vline-evict {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 0;
+    border-left: 1.5px dashed #f59e0b;
+    z-index: 2;
+}
+
+#quad-cep-root .cep-tl-vline-evict {
+    top: 6px;
+    bottom: 6px;
+}
+
+#quad-cep-root .cep-tl-bar {
+    position: absolute;
+    top: 15px;
+    height: 18px;
+    border-radius: 3px;
+    min-width: 5px;
+    box-sizing: border-box;
+    z-index: 1;
+}
+
+#quad-cep-root .cep-tl-bar-elapsed {
+    background: var(--cep-tl-elapsed-fill);
+    border: 1px solid var(--cep-tl-elapsed-stroke);
+}
+
+#quad-cep-root .cep-tl-bar-suppressed {
+    background: var(--cep-tl-suppressed-fill);
+    border: 1px dashed var(--cep-tl-suppressed-stroke);
+}
+
+#quad-cep-root .cep-tl-bar-recovered {
+    background: var(--cep-tl-recovered-fill);
+    border: 1px solid var(--cep-tl-recovered-stroke);
+}
+
+#quad-cep-root .cep-tl-bar-est {
+    background: var(--cep-tl-est-fill);
+    border: 1px dashed var(--cep-tl-est-stroke);
+    min-width: 2px;
+}
+
+#quad-cep-root .cep-tl-bar-est-recovered {
+    background: var(--cep-tl-est-rec-fill);
+    border: 1px dashed var(--cep-tl-est-rec-stroke);
+    min-width: 2px;
+}
+
+#quad-cep-root .cep-tl-diamond {
+    position: absolute;
+    top: 50%;
+    width: 10px;
+    height: 10px;
+    background: #ef4444;
+    border: 1.5px solid #ffffff;
+    transform: translate(-50%, -50%) rotate(45deg);
+    z-index: 4;
+    box-sizing: border-box;
+}
+
+#quad-cep-root .cep-tl-update-dot {
+    position: absolute;
+    top: 50%;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #8b5cf6;
+    border: 1.5px solid #ffffff;
+    transform: translate(-50%, -50%);
+    z-index: 4;
+    box-sizing: border-box;
+}
+
+#quad-cep-root .cep-tl-legend {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding: 8px 10px;
+    font-size: 11px;
+    color: var(--k8s-text-muted, #9ca3af);
+}
+
+#quad-cep-root .cep-tl-leg-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+#quad-cep-root .cep-tl-swatch {
+    display: inline-block;
+    width: 12px;
+    height: 8px;
+    border-radius: 2px;
+}
+
+#quad-cep-root .cep-tl-swatch.is-elapsed {
+    background: var(--cep-tl-elapsed-fill);
+    border: 1px solid var(--cep-tl-elapsed-stroke);
+}
+
+#quad-cep-root .cep-tl-swatch.is-suppressed {
+    background: var(--cep-tl-suppressed-fill);
+    border: 1px dashed var(--cep-tl-suppressed-stroke);
+}
+
+#quad-cep-root .cep-tl-swatch.is-recovered {
+    background: var(--cep-tl-recovered-fill);
+    border: 1px solid var(--cep-tl-recovered-stroke);
+}
+
+#quad-cep-root .cep-tl-swatch.is-diamond {
+    width: 8px;
+    height: 8px;
+    background: #ef4444;
+    border: 1px solid #ffffff;
+    border-radius: 1px;
+    transform: rotate(45deg);
+}
+
+#quad-cep-root .cep-tl-swatch.is-est {
+    background: var(--cep-tl-est-fill);
+    border: 1px dashed var(--cep-tl-est-stroke);
+}
+
+#quad-cep-root .cep-tl-swatch.is-update {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #8b5cf6;
+}
+
+#quad-cep-root .cep-tl-swatch.is-expiry {
+    width: 14px;
+    height: 0;
+    border-top: 2px dashed #f59e0b;
+}
+
+#quad-cep-root .cep-tl-swatch.is-period {
+    width: 14px;
+    height: 0;
+    border-top: 2px dashed #8b5cf6;
+}
+
+#quad-cep-root .cep-tl-swatch.is-cause-line {
+    width: 14px;
+    height: 0;
+    border-top: 2px dashed #ef4444;
+}
+
+#quad-cep-root .cep-tl-leg-snap {
+    margin-left: auto;
+    font-variant-numeric: tabular-nums;
+}
+
+#quad-cep-root .cep-tl-detail-drawer {
+    margin-top: 10px;
+    padding: 12px 14px;
+    background: var(--k8s-surface-subtle, rgba(255, 255, 255, 0.03));
+    border: 1px solid var(--k8s-card-border, rgba(255, 255, 255, 0.12));
+    border-left: 3px solid var(--cep-link-color, #1e87e7);
+    border-radius: 4px;
+}
+
+#quad-cep-root .cep-tl-detail-title-wrap {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+#quad-cep-root .cep-tl-detail-tags {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--k8s-card-border, rgba(255, 255, 255, 0.12));
+}
+
+#quad-cep-root .cep-tl-tags-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 4px;
+}
+
+#quad-cep-root .cep-tl-detail-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+#quad-cep-root .cep-tl-detail-reason {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+    padding: 6px 10px;
+    border-radius: 4px;
+    border: 1px solid var(--k8s-card-border, #334155);
+    border-left: 3px solid #d97706;
+    background: var(--k8s-surface-subtle, #1e293b);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+#quad-cep-root .cep-tl-detail-reason.is-cause {
+    border-left-color: #dc2626;
+}
+
+#quad-cep-root .cep-tl-detail-head-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#quad-cep-root .cep-tl-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 8px 14px;
+    font-size: 12px;
+}
+
+#quad-cep-root .cep-tl-detail-lbl {
+    font-size: 11px;
+    color: var(--k8s-text-muted, #9ca3af);
+    margin-bottom: 2px;
+    text-transform: uppercase;
+}
+
+#quad-cep-root .cep-tl-detail-updates {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid var(--k8s-card-border, rgba(255, 255, 255, 0.12));
+    font-size: 12px;
+}
+
+#quad-cep-root .cep-tl-detail-updates ul {
+    list-style: none;
+    margin: 6px 0 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+#quad-cep-root .cep-tl-detail-updates li {
+    font-size: 12px;
+    color: var(--k8s-text);
+    line-height: 1.4;
+}
+
+#quad-cep-root .cep-tl-empty {
+    padding: 20px;
+    text-align: center;
+    color: var(--k8s-text-muted, #9ca3af);
+}
+
+/* SVG Rule Execution Flowchart */
+#quad-cep-root .cep-fc-shell {
+    border: 1px solid var(--k8s-card-border, rgba(255, 255, 255, 0.12));
+    border-radius: 6px;
+    background: var(--k8s-surface-subtle, rgba(255, 255, 255, 0.02));
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+#quad-cep-root .cep-fc-lightbox-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 25000;
+    background: rgba(8, 12, 20, 0.72);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    padding: 18px;
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+}
+
+#quad-cep-root .cep-fc-lightbox-host {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+#quad-cep-root .cep-fc-lightbox-overlay .cep-fc-shell {
+    flex: 1;
+    min-height: 0;
+    background: var(--k8s-card-bg, #1f242c);
+    box-shadow: 0 22px 56px rgba(0, 0, 0, 0.5);
+}
+
+#quad-cep-root .cep-fc-lightbox-overlay .cep-fc-viewport {
+    flex: 1;
+    max-height: none;
+}
+
+#quad-cep-root .cep-fc-lightbox-overlay .cep-fc-legend-inline {
+    display: flex;
+}
+
+#quad-cep-root .cep-fc-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 7px 12px;
+    background: var(--k8s-card-bg, #1f242c);
+    border-bottom: 1px solid var(--k8s-card-border, rgba(255, 255, 255, 0.12));
+}
+
+#quad-cep-root .cep-fc-legend-inline {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 11px;
+    color: var(--k8s-text-muted, #9ca3af);
+}
+
+#quad-cep-root .cep-fc-leg-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+#quad-cep-root .cep-fc-leg-box {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    border: 1.5px solid var(--cep-fc-primary);
+}
+
+#quad-cep-root .cep-fc-leg-box.is-stage {
+    border-style: dashed;
+    border-color: var(--cep-fc-primary);
+    background: var(--cep-fc-stage-fill);
+}
+
+#quad-cep-root .cep-fc-leg-box.is-diamond {
+    width: 8px;
+    height: 8px;
+    transform: rotate(45deg);
+    border-color: var(--cep-fc-warn);
+    background: var(--cep-fc-warn-fill);
+}
+
+#quad-cep-root .cep-fc-leg-box.is-act {
+    border-color: var(--cep-fc-success);
+    background: var(--cep-fc-success-fill);
+}
+
+#quad-cep-root .cep-fc-leg-dash {
+    display: inline-block;
+    width: 14px;
+    height: 0;
+    border-top: 1.5px dashed var(--cep-fc-warn);
+}
+
+#quad-cep-root .cep-fc-zoom-bar {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+#quad-cep-root .cep-fc-viewport {
+    overflow: auto;
+    max-height: 520px;
+    padding: 12px;
+    display: block;
+}
+
+#quad-cep-root .cep-view-inspector .cep-fc-viewport {
+    max-height: none;
+    overflow-y: visible;
+}
+
+#quad-cep-root .cep-wizard-visualizer-col .cep-fc-legend-inline {
+    display: none;
+}
+
+#quad-cep-root .cep-wizard-visualizer-col .cep-fc-toolbar {
+    justify-content: flex-end;
+}
+
+#quad-cep-root .cep-fc-canvas {
+    transform-origin: top left;
+    margin: 0 auto;
+}
+
+#quad-cep-root .cep-fc-svg {
+    display: block;
+}
+
+#quad-cep-root .cep-fc-frame {
+    fill: var(--cep-fc-stage-fill);
+    stroke: var(--cep-fc-stage-stroke);
+    stroke-width: 1.4;
+    stroke-dasharray: 5 4;
+}
+
+#quad-cep-root .cep-fc-frame.is-stage1,
+#quad-cep-root .cep-fc-frame.is-stage2 {
+    fill: var(--cep-fc-stage-fill);
+    stroke: var(--cep-fc-stage-stroke);
+}
+
+#quad-cep-root .cep-fc-node {
+    cursor: default;
+}
+
+#quad-cep-root .cep-fc-node[data-op-index] {
+    cursor: pointer;
+}
+
+#quad-cep-root .cep-fc-shape {
+    fill: var(--k8s-card-bg, #1f242c);
+    stroke: var(--cep-fc-muted);
+    stroke-width: 1.55;
+    transition: stroke 0.15s ease, filter 0.15s ease;
+}
+
+#quad-cep-root .cep-fc-node.is-entry .cep-fc-shape,
+#quad-cep-root .cep-fc-node.is-primary .cep-fc-shape {
+    fill: var(--cep-fc-primary-fill);
+    stroke: var(--cep-fc-primary);
+}
+
+#quad-cep-root .cep-fc-node.is-diamond .cep-fc-shape,
+#quad-cep-root .cep-fc-node.is-warn .cep-fc-shape {
+    fill: var(--cep-fc-warn-fill);
+    stroke: var(--cep-fc-warn);
+}
+
+#quad-cep-root .cep-fc-node.is-action .cep-fc-shape,
+#quad-cep-root .cep-fc-node.is-success .cep-fc-shape {
+    fill: var(--cep-fc-success-fill);
+    stroke: var(--cep-fc-success);
+}
+
+#quad-cep-root .cep-fc-node.is-terminal .cep-fc-shape,
+#quad-cep-root .cep-fc-node.is-danger .cep-fc-shape {
+    fill: var(--cep-fc-danger-fill);
+    stroke: var(--cep-fc-danger);
+}
+
+#quad-cep-root .cep-fc-node[data-op-index]:hover .cep-fc-shape {
+    stroke-width: 2.2;
+    filter: brightness(1.06);
+}
+
+#quad-cep-root .cep-fc-badge-bg {
+    fill: var(--k8s-card-bg, #1f242c);
+    stroke: var(--k8s-card-border, rgba(255, 255, 255, 0.16));
+    stroke-width: 1;
+}
+
+#quad-cep-root .cep-fc-badge-bg.is-primary {
+    fill: var(--cep-fc-primary);
+    stroke: none;
+}
+
+#quad-cep-root .cep-fc-badge-bg.is-success {
+    fill: var(--cep-fc-success);
+    stroke: none;
+}
+
+#quad-cep-root .cep-fc-badge-bg.is-warn {
+    fill: #d97706;
+    stroke: none;
+}
+
+#quad-cep-root .cep-fc-badge-txt {
+    fill: var(--k8s-text-muted, #9ca3af);
+    font-size: 9.5px;
+    font-weight: 700;
+    font-family: inherit;
+}
+
+#quad-cep-root .cep-fc-badge-txt.is-solid {
+    fill: #ffffff;
+    font-size: 10px;
+}
+
+#quad-cep-root .cep-fc-title {
+    fill: var(--k8s-text-primary, #f3f4f6);
+    font-size: 12px;
+    font-weight: 600;
+    font-family: inherit;
+}
+
+#quad-cep-root .cep-fc-diamond-title {
+    fill: var(--k8s-text-primary, #f3f4f6);
+    font-size: 11px;
+    font-weight: 600;
+    font-family: inherit;
+}
+
+#quad-cep-root .cep-fc-diamond-sub {
+    fill: var(--k8s-text-muted, #9ca3af);
+    font-size: 9.5px;
+    font-family: inherit;
+}
+
+#quad-cep-root .cep-fc-sub {
+    fill: var(--k8s-text-muted, #9ca3af);
+    font-size: 10.5px;
+    font-family: inherit;
+}
+
+#quad-cep-root .cep-fc-edge-lbl-bg {
+    fill: var(--cep-fc-edge-chip-bg);
+    stroke: var(--cep-fc-edge-chip-stroke);
+    stroke-width: 1;
+}
+
+#quad-cep-root .cep-fc-edge-lbl-txt {
+    fill: var(--k8s-text-primary, #f3f4f6);
+    font-size: 10px;
+    font-weight: 600;
+    font-family: inherit;
+}
+
+#quad-cep-root .cep-fc-divider {
+    stroke: var(--k8s-card-border, rgba(255, 255, 255, 0.14));
+    stroke-width: 1;
+}
+
+#quad-cep-root .cep-fc-cond-line {
+    fill: var(--k8s-text-primary, #f3f4f6);
+    font-size: 10.5px;
+    font-weight: 500;
+    font-family: inherit;
+}
+
+#quad-cep-root .cep-fc-target-lbl {
+    fill: var(--k8s-text-muted, #9ca3af);
+    font-size: 9.5px;
+    font-weight: 700;
+    font-family: inherit;
+}
+
+#quad-cep-root .cep-fc-target-line {
+    fill: var(--k8s-text-primary, #f3f4f6);
+    font-size: 10px;
+    font-family: inherit;
+}
+
+#quad-cep-root .cep-fc-code-line {
+    fill: var(--k8s-text-primary, #e2e8f0);
+    font-size: 10px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+#quad-cep-root .cep-fc-node[data-fc-node-id],
+#quad-cep-root .cep-fc-stage-group[data-fc-node-id] {
+    cursor: pointer;
+}
+
+#quad-cep-root .cep-fc-node.is-selected .cep-fc-shape {
+    stroke-width: 2.4;
+}
+
+#quad-cep-root .cep-fc-detail-bar {
+    padding: 10px 12px;
+    border-top: 1px solid var(--k8s-card-border, rgba(255, 255, 255, 0.12));
+    background: var(--k8s-card-bg, #1f242c);
+    font-size: 12px;
+}
+
+#quad-cep-root .cep-fc-detail-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+#quad-cep-root .cep-fc-detail-title-wrap {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+#quad-cep-root .cep-fc-detail-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+#quad-cep-root .cep-fc-detail-link-row {
+    padding-bottom: 6px;
+    border-bottom: 1px dashed var(--k8s-card-border, rgba(148, 163, 184, 0.25));
+}
+
+#quad-cep-root .cep-fc-detail-link-val {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+#quad-cep-root .cep-fc-detail-rulename {
+    font-size: 11px;
+    color: var(--k8s-text-muted, #94a3b8);
+}
+
+#quad-cep-root .cep-fc-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 8px 14px;
+}
+
+#quad-cep-root .cep-fc-detail-wide {
+    grid-column: 1 / -1;
+}
+
+#quad-cep-root .cep-fc-detail-lbl {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--k8s-text-muted, #9ca3af);
+    margin-bottom: 3px;
+}
+
+#quad-cep-root .cep-fc-detail-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+#quad-cep-root .cep-fc-detail-pre {
+    margin: 4px 0 0 0;
+    padding: 8px 10px;
+    border-radius: 4px;
+    border: 1px solid var(--k8s-card-border, rgba(255, 255, 255, 0.12));
+    background: var(--k8s-surface-subtle, rgba(255, 255, 255, 0.03));
+    color: var(--k8s-text-primary, #f3f4f6);
+    font-size: 11px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    max-height: 150px;
+    overflow: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+#quad-cep-root .cep-pro-op-card.is-flow-highlight,
+#quad-cep-root .cep-form-section.is-flow-highlight,
+#quad-cep-root .cep-logic-card.is-flow-highlight,
+#quad-cep-root .cep-pro-window-params.is-flow-highlight,
+#quad-cep-root .cep-pro-script-box.is-flow-highlight {
+    border-color: var(--cep-fc-link-stroke);
+    box-shadow: 0 0 0 2.5px var(--cep-fc-link-glow);
+}
+
+/* Flowchart Reverse Linked Highlight (Vivid Violet Spotlight + Subtle Dimming) */
+#quad-cep-root .cep-fc-node {
+    transition: opacity 0.16s ease;
+}
+
+#quad-cep-root .cep-fc-svg.has-linked-focus .cep-fc-node:not(.is-linked-active) {
+    opacity: 0.42;
+}
+
+#quad-cep-root .cep-fc-svg.has-linked-focus .cep-fc-node.is-linked-active {
+    opacity: 1;
+}
+
+#quad-cep-root .cep-fc-node .cep-fc-shape,
+#quad-cep-root .cep-fc-stage-group .cep-fc-frame {
+    transition: stroke 0.16s ease, fill 0.16s ease, stroke-width 0.16s ease, filter 0.16s ease;
+}
+
+#quad-cep-root .cep-fc-node.is-linked-active .cep-fc-shape {
+    stroke: var(--cep-fc-link-stroke) !important;
+    fill: var(--cep-fc-link-fill) !important;
+    stroke-width: 3.2;
+    filter: drop-shadow(0 0 8px var(--cep-fc-link-glow));
+}
+
+#quad-cep-root .cep-fc-stage-group.is-linked-active .cep-fc-frame {
+    stroke: var(--cep-fc-link-stroke) !important;
+    fill: var(--cep-fc-link-fill) !important;
+    stroke-width: 2.6;
+    filter: drop-shadow(0 0 7px var(--cep-fc-link-glow));
+}
+
+/* Slim Theme-Adaptive Scrollbars Scoped to Module Containers */
+#quad-cep-root .quad-modal-body,
+#quad-cep-root .cep-fc-viewport,
+#quad-cep-root .cep-fc-detail-pre,
+#quad-cep-root .cep-pro-script-textarea,
+#quad-cep-root #cep-pipeline-table-container,
+#quad-cep-root .cep-window-card,
+#quad-cep-root .cep-inspector-pane .table-forms-container,
+#quad-cep-root .cep-tl-scroll,
+#quad-cep-root .k8s-tabs,
+#quad-cep-root .cep-tag-ac-menu {
+    scrollbar-width: thin;
+    scrollbar-color: var(--cep-scroll-thumb) var(--cep-scroll-track);
+}
+
+#quad-cep-root .quad-modal-body::-webkit-scrollbar,
+#quad-cep-root .cep-fc-viewport::-webkit-scrollbar,
+#quad-cep-root .cep-fc-detail-pre::-webkit-scrollbar,
+#quad-cep-root .cep-pro-script-textarea::-webkit-scrollbar,
+#quad-cep-root #cep-pipeline-table-container::-webkit-scrollbar,
+#quad-cep-root .cep-window-card::-webkit-scrollbar,
+#quad-cep-root .cep-inspector-pane .table-forms-container::-webkit-scrollbar,
+#quad-cep-root .cep-tl-scroll::-webkit-scrollbar,
+#quad-cep-root .k8s-tabs::-webkit-scrollbar,
+#quad-cep-root .cep-tag-ac-menu::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+#quad-cep-root .quad-modal-body::-webkit-scrollbar-track,
+#quad-cep-root .cep-fc-viewport::-webkit-scrollbar-track,
+#quad-cep-root .cep-fc-detail-pre::-webkit-scrollbar-track,
+#quad-cep-root .cep-pro-script-textarea::-webkit-scrollbar-track,
+#quad-cep-root #cep-pipeline-table-container::-webkit-scrollbar-track,
+#quad-cep-root .cep-window-card::-webkit-scrollbar-track,
+#quad-cep-root .cep-inspector-pane .table-forms-container::-webkit-scrollbar-track,
+#quad-cep-root .cep-tl-scroll::-webkit-scrollbar-track,
+#quad-cep-root .k8s-tabs::-webkit-scrollbar-track,
+#quad-cep-root .cep-tag-ac-menu::-webkit-scrollbar-track {
+    background: var(--cep-scroll-track);
+    border-radius: 999px;
+}
+
+#quad-cep-root .quad-modal-body::-webkit-scrollbar-thumb,
+#quad-cep-root .cep-fc-viewport::-webkit-scrollbar-thumb,
+#quad-cep-root .cep-fc-detail-pre::-webkit-scrollbar-thumb,
+#quad-cep-root .cep-pro-script-textarea::-webkit-scrollbar-thumb,
+#quad-cep-root #cep-pipeline-table-container::-webkit-scrollbar-thumb,
+#quad-cep-root .cep-window-card::-webkit-scrollbar-thumb,
+#quad-cep-root .cep-inspector-pane .table-forms-container::-webkit-scrollbar-thumb,
+#quad-cep-root .cep-tl-scroll::-webkit-scrollbar-thumb,
+#quad-cep-root .k8s-tabs::-webkit-scrollbar-thumb,
+#quad-cep-root .cep-tag-ac-menu::-webkit-scrollbar-thumb {
+    background-color: var(--cep-scroll-thumb);
+    border-radius: 999px;
+    border: 1px solid transparent;
+    background-clip: content-box;
+    transition: background-color 0.15s ease;
+}
+
+#quad-cep-root .quad-modal-body::-webkit-scrollbar-thumb:hover,
+#quad-cep-root .cep-fc-viewport::-webkit-scrollbar-thumb:hover,
+#quad-cep-root .cep-fc-detail-pre::-webkit-scrollbar-thumb:hover,
+#quad-cep-root .cep-pro-script-textarea::-webkit-scrollbar-thumb:hover,
+#quad-cep-root #cep-pipeline-table-container::-webkit-scrollbar-thumb:hover,
+#quad-cep-root .cep-window-card::-webkit-scrollbar-thumb:hover,
+#quad-cep-root .cep-inspector-pane .table-forms-container::-webkit-scrollbar-thumb:hover,
+#quad-cep-root .cep-tl-scroll::-webkit-scrollbar-thumb:hover,
+#quad-cep-root .k8s-tabs::-webkit-scrollbar-thumb:hover,
+#quad-cep-root .cep-tag-ac-menu::-webkit-scrollbar-thumb:hover {
+    background-color: var(--cep-scroll-thumb-hover);
+}
+
+#quad-cep-root .quad-modal-body::-webkit-scrollbar-corner,
+#quad-cep-root .cep-fc-viewport::-webkit-scrollbar-corner,
+#quad-cep-root .cep-fc-detail-pre::-webkit-scrollbar-corner,
+#quad-cep-root .cep-pro-script-textarea::-webkit-scrollbar-corner,
+#quad-cep-root #cep-pipeline-table-container::-webkit-scrollbar-corner,
+#quad-cep-root .cep-window-card::-webkit-scrollbar-corner,
+#quad-cep-root .cep-inspector-pane .table-forms-container::-webkit-scrollbar-corner,
+#quad-cep-root .cep-tl-scroll::-webkit-scrollbar-corner,
+#quad-cep-root .k8s-tabs::-webkit-scrollbar-corner,
+#quad-cep-root .cep-tag-ac-menu::-webkit-scrollbar-corner {
+    background: transparent;
+}
+
+/* ==========================================================================
+   31. Destructive Action Confirmation Modal
+   ========================================================================== */
+
+#quad-cep-root .cep-confirm-modal-overlay {
+    z-index: 10200;
+}
+
+#quad-cep-root .quad-modal-dialog.cep-modal-confirm {
+    max-width: 480px;
+}
+
+#quad-cep-root .cep-confirm-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#quad-cep-root .cep-confirm-icon {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    color: #d97706;
+}
+
+#quad-cep-root .cep-confirm-body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#quad-cep-root .cep-confirm-target {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--k8s-text-primary);
+}
+
+#quad-cep-root .cep-confirm-target-meta {
+    color: var(--k8s-text-muted);
+    font-size: 12px;
+}
+
+#quad-cep-root .cep-confirm-warning-box {
+    border-left: 3px solid #d97706;
+    border-top: 1px solid rgba(217, 119, 6, 0.28);
+    border-right: 1px solid rgba(217, 119, 6, 0.28);
+    border-bottom: 1px solid rgba(217, 119, 6, 0.28);
+    background: rgba(217, 119, 6, 0.10);
+    border-radius: 5px;
+    padding: 10px 12px;
+    color: var(--k8s-text);
+}
+
+#quad-cep-root .cep-confirm-warning-head {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 2px 6px;
+    border-radius: 3px;
+    background: #d97706;
+    color: #ffffff;
+    margin-bottom: 7px;
+}
+
+#quad-cep-root .cep-confirm-warning-list {
+    margin: 0;
+    padding-left: 16px;
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--k8s-text);
+}
+
+#quad-cep-root .cep-confirm-warning-list li + li {
+    margin-top: 4px;
+}
+
+#quad-cep-root .cep-confirm-modal-overlay .quad-modal-footer {
+    justify-content: flex-end;
+    gap: 8px;
+}

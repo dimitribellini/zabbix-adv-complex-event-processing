@@ -1,0 +1,81 @@
+# Internal AI agent rules and style guidelines
+.agents/
+GUIDELINES.md
+GUIDELINES*.md
+AGENTS.md
+CLAUDE.md
+
+# Test files and directories
+test/
+tests/
+/test*
+/*test*
+test_*.php
+*_test.php
+*.test.php
+*.test.js
+*.spec.js
+*.spec.ts
+phpunit.xml
+phpunit.xml.dist
+.phpunit.result.cache
+coverage/
+
+# Debug scripts, scratch and temporary non-runtime files
+debug*.php
+debug*.js
+scratch/
+scratch-*/
+tmp/
+temp/
+*.tmp
+*.temp
+*.log
+cookies.txt
+Todo
+TODO*
+NOTES*
+
+# Build and archive distribution packages
+build/
+dist/
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.rar
+*.7z
+
+# Backup files and folders
+BCK/
+bck/
+backup/
+backups/
+*_ORIG/
+*~
+*.bak
+*.backup
+*.old
+*.orig
+*copia*
+*(copia)*
+manifest.v1.json
+
+# Local environment, dev dependencies and IDE/OS files
+node_modules/
+.env
+.env.*
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Protect runtime module directories and documentation screenshots from accidental exclusion
+!actions/**
+!includes/**
+!services/**
+!views/**
+!assets/**
+!screenshots/**
